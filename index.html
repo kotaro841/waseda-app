@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>早大商 数学型 完全攻略コックピット</title>
+
+  <!-- KaTeX (読み込み失敗時も安全にフォールバック) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --card-sub: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --waseda: #8e1728;
+      --waseda-light: #fdf2f4;
+      --waseda-border: #f5c2c9;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-h: 66px;
+      --header-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    body.night {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-sub: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-sub: #b1bac4;
+      --text-muted: #8b949e;
+      --waseda: #c93b4f;
+      --waseda-light: #2c1519;
+      --waseda-border: #5c222b;
+      --blue: #58a6ff;
+      --blue-light: #13233a;
+      --blue-border: #1f4273;
+      --emerald: #3fb950;
+      --emerald-light: #12261e;
+      --emerald-border: #1f4d35;
+      --amber: #d29922;
+      --amber-light: #2b2111;
+      --amber-border: #5a4217;
+      --red: #f85149;
+      --red-light: #2d1619;
+      --red-border: #63252a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(22, 27, 34, 0.96);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Inter", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + 34px);
+      background-color: var(--bg);
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-badge {
+      background: var(--waseda); color: #fff;
+      font-weight: 800; font-size: 11.5px; padding: 3px 8px; border-radius: 6px;
+    }
+    .brand-title { font-weight: 800; font-size: 14.5px; color: var(--text); }
+    .header-right { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      width: 34px; height: 34px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer;
+    }
+    .header-stat {
+      font-size: 11.5px; font-weight: 700; color: var(--text-sub);
+      background: var(--card-sub); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tab-pane { display: none; padding: 12px 12px 24px; }
+    .tab-pane.active { display: block; animation: fadeIn 0.15s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 14.5px; font-weight: 800; margin: 0 0 10px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-weight: 700; font-size: 13.5px; padding: 10px 13px;
+      border-radius: var(--radius-sm); cursor: pointer; font-family: inherit;
+      user-select: none; transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn-waseda { background: var(--waseda); color: #fff; border-color: var(--waseda); }
+    .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-blue-soft { background: var(--blue-light); color: var(--blue); border-color: var(--blue-border); }
+    .btn-amber-soft { background: var(--amber-light); color: var(--amber); border-color: var(--amber-border); }
+    .btn-emerald-soft { background: var(--emerald-light); color: var(--emerald); border-color: var(--emerald-border); }
+    .btn-red-soft { background: var(--red-light); color: var(--red); border-color: var(--red-border); }
+
+    /* Chips & Segmented */
+    .chip-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--text-sub);
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .chip.active { background: var(--waseda); color: #fff; border-color: var(--waseda); }
+    .chip-boss.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .seg-row {
+      display: flex; gap: 4px; background: var(--card-sub);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .seg-btn {
+      flex: 1; border: none; background: transparent; padding: 8px 6px;
+      border-radius: 7px; font-size: 12.5px; font-weight: 700; color: var(--text-sub);
+      cursor: pointer; font-family: inherit;
+    }
+    .seg-btn.active { background: var(--card); color: var(--waseda); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge-B { background: var(--waseda-light); color: var(--waseda); border: 1px solid var(--waseda-border); }
+    .badge-A { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-hall { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-ok { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-red { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-tag { background: var(--card-sub); color: var(--text-sub); border: 1px solid var(--border); }
+
+    /* Forms */
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit; color: var(--text); background: var(--card); outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* Grids & Utils */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-gap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .hidden { display: none !important; }
+
+    /* Progress Bar */
+    .bar-track { width: 100%; height: 8px; background: var(--card-sub); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Switch */
+    .switch { position: relative; display: inline-block; width: 42px; height: 23px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #94a3b8; transition: 0.2s; border-radius: 999px; }
+    .slider:before { position: absolute; content: ""; height: 17px; width: 17px; left: 3px; bottom: 3px; background-color: #fff; transition: 0.2s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--waseda); }
+    input:checked + .slider:before { transform: translateX(19px); }
+
+    /* Schedule Cards */
+    .sched-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      margin-bottom: 8px; background: var(--card);
+    }
+    .sched-item.now-active { border: 2px solid var(--waseda); background: var(--waseda-light); }
+    .sched-item.done { opacity: 0.62; }
+    .sched-time { font-size: 12px; font-weight: 800; color: var(--waseda); font-variant-numeric: tabular-nums; }
+
+    /* Mode Selector */
+    .mode-card {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--card); cursor: pointer; text-align: left; font-family: inherit; margin-bottom: 7px;
+    }
+    .mode-card.selected { border-color: var(--waseda); background: var(--waseda-light); }
+    .mode-name { font-weight: 800; font-size: 13.5px; color: var(--text); display: block; }
+    .mode-desc { font-size: 11.5px; color: var(--text-muted); display: block; }
+    .mode-count {
+      font-weight: 800; font-size: 12px; color: var(--waseda); background: var(--card);
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Timer & Withdrawal Alert */
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card); border: 1.5px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warn-30s { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+    .timer-pill.warn-3m { background: var(--amber-light); border-color: var(--amber); color: var(--amber); }
+    .timer-pill.warn-5m { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+    /* Quiz / Flashcard */
+    .quiz-word { font-size: 26px; font-weight: 900; text-align: center; padding: 14px 6px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px;
+      border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--card); color: var(--text); font-size: 14px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .choice-btn.correct { background: var(--emerald-light); border-color: var(--emerald); color: var(--emerald); }
+    .choice-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+    .reveal-box { border-radius: 11px; padding: 12px; margin-top: 8px; font-size: 14px; line-height: 1.65; }
+    .reveal-trigger { background: var(--amber-light); border: 1px solid var(--amber-border); }
+    .reveal-answer { background: var(--blue-light); border: 1px solid var(--blue-border); }
+    .reveal-exp { background: var(--card-sub); border: 1px solid var(--border); }
+
+    .rate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .rate-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 11px 4px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--card); cursor: pointer; font-family: inherit;
+    }
+    .rate-btn .sym { font-size: 19px; font-weight: 900; line-height: 1.1; }
+    .rate-btn .lbl { font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .rate-ng { border-color: var(--red-border); background: var(--red-light); color: var(--red); }
+    .rate-mid { border-color: var(--amber-border); background: var(--amber-light); color: var(--amber); }
+    .rate-ok { border-color: var(--emerald-border); background: var(--emerald-light); color: var(--emerald); }
+
+    /* Past Exam Verdict & Pins */
+    .verdict-banner { border-radius: 13px; padding: 13px 14px; margin-bottom: 10px; border: 1.5px solid; }
+    .verdict-pass { background: var(--emerald-light); border-color: var(--emerald-border); color: var(--emerald); }
+    .verdict-border { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber); }
+    .verdict-fail { background: var(--red-light); border-color: var(--red-border); color: var(--red); }
+    .pin-card {
+      background: var(--amber-light); border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--waseda); border-radius: 9px;
+      padding: 8px 11px; margin-bottom: 6px; font-size: 12.5px;
+    }
+
+    /* Tables & Graphs */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { color: var(--text-muted); font-weight: 700; background: var(--card-sub); }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: var(--card-sub); }
+    .graph-box { width: 100%; overflow-x: auto; background: var(--card-sub); border-radius: 10px; padding: 8px; }
+    .graph-box svg { display: block; width: 100%; height: auto; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 680px; height: var(--nav-h);
+      background: var(--header-bg); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 40; padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-btn {
+      border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; color: var(--text-muted); font-size: 11px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .nav-btn .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--waseda); }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; z-index: 100; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; max-width: 90%; text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      z-index: 90; display: none; pointer-events: none;
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
+    .modal-box {
+      background: var(--card); color: var(--text); border-radius: 16px;
+      max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto;
+      padding: 16px; border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-title { font-size: 15.5px; font-weight: 800; margin: 0 0 10px 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.5em 0 !important; }
+    .problem-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; display: block; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand">
+      <span class="brand-badge">早大商</span>
+      <span class="brand-title">攻略コックピット</span>
+    </div>
+    <div class="header-right">
+      <div class="header-stat" id="headerStat">今日 0問</div>
+      <button type="button" class="icon-btn" id="nightToggleBtn" data-action="toggle-night" title="ナイトモード切替">🌙</button>
+    </div>
+  </header>
+
+  <!-- ================= TAB 1: 📅 予定 ================= -->
+  <section id="tab-plan" class="tab-pane active">
+    <div class="card">
+      <div class="card-title">
+        <span>📅 今日の時間割＆タスク</span>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-xs btn-blue-soft" data-action="sync-gas">🔄 GAS同期</button>
+          <button type="button" class="btn btn-xs" data-action="open-paste-plan">📋 貼付取込</button>
+        </div>
+      </div>
+
+      <div class="flex-between" style="background:var(--card-sub);padding:9px 11px;border-radius:10px;margin-bottom:10px;">
+        <div>
+          <div style="font-weight:800;font-size:13px;">🌙 最低限これだけ（15分モード）</div>
+          <div class="muted" style="font-size:11px;">疲れた夜は未完了を畳んで1セットだけ回して終了</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="minimalModeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="minimalModePanel" class="hidden" style="background:var(--waseda-light);border:1.5px solid var(--waseda-border);border-radius:12px;padding:14px;text-align:center;margin-bottom:10px;">
+        <div style="font-weight:900;font-size:15px;color:var(--waseda);margin-bottom:6px;">🌙 今日はこれだけでOK！連続リズムを守ろう</div>
+        <div class="muted" style="margin-bottom:10px;">布団に入る前に5〜10分だけ回して、あとはしっかり寝よう！</div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-waseda" data-action="warp-subj" data-subj="eng">🇬🇧 難単語1セット</button>
+          <button type="button" class="btn btn-blue" data-action="warp-subj" data-subj="kobun">📜 古文1セット</button>
+        </div>
+      </div>
+
+      <div id="planListContainer"></div>
+      <button type="button" class="btn btn-sm btn-full mt-8" data-action="add-plan-item">＋ 予定・タスクを手動追加</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💡 予定外でやったこと・備考</span>
+        <button type="button" class="btn btn-xs" data-action="manage-chips">チップ編集</button>
+      </div>
+      <div class="chip-row" id="materialChipsRow" style="margin-bottom:8px;"></div>
+      <textarea id="planExtraNote" placeholder="例：過去問の気力が湧かなかったので、代わりに「1対1」3問と「英文熟考」2題をやった。"></textarea>
+
+      <div class="mt-8" style="background:var(--card-sub);padding:8px 10px;border-radius:9px;font-size:12px;">
+        <strong>📱 本日のアプリ内演習実績（自動合流）：</strong>
+        <span id="todayAppStatsText">まだ0問</span>
+      </div>
+
+      <button type="button" class="btn btn-waseda btn-full mt-12" data-action="copy-gemini-report">
+        📋 今日の結果をGemini用にコピー（予定組み直し用）
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: 🔥 演習 ================= -->
+  <section id="tab-practice" class="tab-pane">
+    <div class="chip-row" id="subjChipRow" style="margin-bottom:10px;">
+      <button type="button" class="chip active" data-action="select-subj" data-subj="math">📐 数学(50)</button>
+      <button type="button" class="chip" data-action="select-subj" data-subj="eng">🇬🇧 英語難語(265)</button>
+      <button type="button" class="chip" data-action="select-subj" data-subj="kobun">📜 古文(36)</button>
+      <button type="button" class="chip" data-action="select-subj" data-subj="kanbun">🀄 漢文(36)</button>
+      <button type="button" class="chip chip-boss" data-action="select-subj" data-subj="boss">🔥 ボス戦</button>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="prac-setup">
+      <div id="engSubToolWrap" class="hidden">
+        <div class="seg-row" style="margin-bottom:10px;">
+          <button type="button" class="seg-btn active" id="engSubBtn-drill" data-action="eng-sub" data-sub="drill">単語ドリル</button>
+          <button type="button" class="seg-btn" id="engSubBtn-tools" data-action="eng-sub" data-sub="tools">⏱️ ラップ・WPM・音読</button>
+        </div>
+      </div>
+
+      <!-- 英語実戦ツール -->
+      <div id="engToolsPanel" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>⏱️ 大問別「本番ラップタイマー」</span>
+            <select id="lapModeSel" style="width:auto;padding:4px 8px;font-size:12px;">
+              <option value="75">75分圧縮モード</option>
+              <option value="90">90分本番モード</option>
+            </select>
+          </div>
+          <div class="flex-between" style="background:var(--card-sub);padding:12px;border-radius:10px;margin-bottom:10px;">
+            <div>
+              <div class="muted" id="lapCurrentLabel">大問1（目標 10分）</div>
+              <div style="font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;" id="lapTimerDisplay">00:00</div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-waseda" id="lapStartBtn" data-action="lap-toggle">▶ 開始</button>
+              <button type="button" class="btn btn-sm btn-blue" data-action="lap-record">🏁 ラップ</button>
+              <button type="button" class="btn btn-sm" data-action="lap-reset">↺</button>
+            </div>
+          </div>
+          <div id="lapHistoryBox" class="muted">大問が終わるたびに「🏁 ラップ」を押すとオーバー分を記録します。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📖 WPM測定＆2026年ペース判定</div>
+          <div class="grid-2 form-group">
+            <div><label class="form-label">長文の語数（例: 1050）</label><input type="number" id="wpmWords" placeholder="1050"></div>
+            <div><label class="form-label">かかった時間（分・例: 7.5）</label><input type="number" step="0.1" id="wpmMins" placeholder="7.5"></div>
+          </div>
+          <button type="button" class="btn btn-blue btn-sm btn-full" data-action="calc-wpm">WPMを判定する</button>
+          <div id="wpmResultBox" class="mt-8"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🗣️ 「2題連続音読」スタミナカウンター</div>
+          <div class="grid-3" style="text-align:center;margin-bottom:10px;">
+            <div style="background:var(--card-sub);padding:8px;border-radius:9px;">
+              <div style="font-size:20px;font-weight:900;color:var(--waseda);" id="readToday">0</div>
+              <div class="muted">今日(セット)</div>
+            </div>
+            <div style="background:var(--card-sub);padding:8px;border-radius:9px;">
+              <div style="font-size:20px;font-weight:900;color:var(--blue);" id="readTotal">0</div>
+              <div class="muted">累計セット</div>
+            </div>
+            <div style="background:var(--card-sub);padding:8px;border-radius:9px;">
+              <div style="font-size:20px;font-weight:900;color:var(--emerald);" id="readStreak">0日</div>
+              <div class="muted">連続日数</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-emerald btn-full" data-action="add-reading">＋ 2題連続音読を1セット記録！</button>
+        </div>
+      </div>
+
+      <!-- 通常ドリル設定 -->
+      <div id="drillConfigCard" class="card">
+        <div class="card-title">
+          <span id="drillSetupTitle">📐 数学ランダム演習</span>
+          <span class="muted" id="drillPoolHint"></span>
+        </div>
+
+        <div id="quizStyleWrap" class="form-group hidden">
+          <div class="flex-between" style="margin-bottom:4px;">
+            <label class="form-label" style="margin:0;">出題スタイル</label>
+            <select id="choiceSecSel" style="width:auto;padding:2px 8px;font-size:11.5px;">
+              <option value="3">4択制限: 3秒</option>
+              <option value="5" selected>4択制限: 5秒</option>
+            </select>
+          </div>
+          <div class="seg-row" id="quizStyleSeg">
+            <button type="button" class="seg-btn active" data-action="set-qstyle" data-style="4choice">⚡ 自動4択</button>
+            <button type="button" class="seg-btn" data-action="set-qstyle" data-style="flash">🧠 0.5秒フラッシュ</button>
+            <button type="button" class="seg-btn hidden" id="styleSignBtn" data-action="set-qstyle" data-style="sign">👍 ＋/−仕分け</button>
+          </div>
+        </div>
+
+        <div id="modeSelectorWrap">
+          <button type="button" class="mode-card selected" data-action="select-mode" data-mode="due">
+            <span><span class="mode-name">📅 今日やるべき（忘却曲線）</span><span class="mode-desc">未着手・復習期限到来を優先</span></span>
+            <span class="mode-count" id="mc-due">0</span>
+          </button>
+          <button type="button" class="mode-card" data-action="select-mode" data-mode="weak">
+            <span><span class="mode-name">⚡ 苦手(×・△) 優先</span><span class="mode-desc">落とした・迷った項目を集中攻略</span></span>
+            <span class="mode-count" id="mc-weak">0</span>
+          </button>
+          <button type="button" class="mode-card" data-action="select-mode" data-mode="hard" id="modeCardHard">
+            <span><span class="mode-name">🔥 応用(B) 集中シャッフル</span><span class="mode-desc">早大商実戦・差がつく高難度のみ</span></span>
+            <span class="mode-count" id="mc-hard">0</span>
+          </button>
+          <button type="button" class="mode-card" data-action="select-mode" data-mode="std" id="modeCardStd">
+            <span><span class="mode-name">🛡️ 標準(A) のみ高速</span><span class="mode-desc">小問集合で絶対に落とせない基礎</span></span>
+            <span class="mode-count" id="mc-std">0</span>
+          </button>
+          <button type="button" class="mode-card" data-action="select-mode" data-mode="all">
+            <span><span class="mode-name">🎲 ランダム（全問）</span><span class="mode-desc">殿堂入りを除く全項目から出題</span></span>
+            <span class="mode-count" id="mc-all">0</span>
+          </button>
+          <button type="button" class="mode-card" data-action="select-mode" data-mode="hall">
+            <span><span class="mode-name">👑 殿堂入り呼び戻し</span><span class="mode-desc">3回連続◎で卒業した項目の再確認</span></span>
+            <span class="mode-count" id="mc-hall">0</span>
+          </button>
+        </div>
+
+        <div class="form-group mt-8">
+          <label class="form-label">1セットの問題数</label>
+          <div class="seg-row" id="setCountSeg">
+            <button type="button" class="seg-btn" data-action="set-count" data-count="3">3問</button>
+            <button type="button" class="seg-btn active" data-action="set-count" data-count="5">5問</button>
+            <button type="button" class="seg-btn" data-action="set-count" data-count="10">10問</button>
+          </div>
+        </div>
+
+        <div id="mathQuickOpt" class="flex-between" style="padding:8px 0;border-top:1px solid var(--border);">
+          <div>
+            <div style="font-weight:700;font-size:13px;">⚡ トリガー即答モード（ノート不要）</div>
+            <div class="muted" style="font-size:11px;">問題→発想のトリガー確認だけで高速回転</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optMathQuick">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-waseda btn-full mt-12" style="padding:13px;font-size:15px;" data-action="start-drill">
+          ▶ 演習をスタートする
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Drill Screen -->
+    <div id="prac-active" class="hidden">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <div class="flex-gap">
+          <button type="button" class="btn btn-xs" data-action="quit-drill">← 終了</button>
+          <span class="badge badge-tag" id="actProgress">1 / 5</span>
+          <span class="badge badge-hall hidden" id="actStreak"></span>
+        </div>
+        <div class="timer-pill" id="actTimerPill">
+          <span id="actTimerText">00:00</span>
+          <span id="actWithdrawLabel" style="font-size:11px;" class="hidden"></span>
+        </div>
+      </div>
+
+      <!-- Math Card -->
+      <div id="actMathCard" class="card hidden">
+        <div id="actMathQ" style="font-size:15.5px;line-height:1.75;word-break:break-word;"></div>
+        <img id="actMathImg" class="problem-img hidden" alt="図形" />
+
+        <div class="mt-12" style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn btn-amber-soft btn-full" id="btnRevTrig" data-action="rev-math" data-step="trigger">💡 ① 発想のトリガーを見る</button>
+          <div class="reveal-box reveal-trigger hidden" id="boxMathTrig"><strong>💡 発想のトリガー</strong><div id="txtMathTrig" class="mt-8"></div></div>
+
+          <button type="button" class="btn btn-blue-soft btn-full" id="btnRevAns" data-action="rev-math" data-step="answer">✅ ② 解答を見る</button>
+          <div class="reveal-box reveal-answer hidden" id="boxMathAns"><strong>✅ 解答</strong><div id="txtMathAns" class="mt-8"></div></div>
+
+          <button type="button" class="btn btn-full" id="btnRevExp" data-action="rev-math" data-step="exp">📘 ③ まとめた解説を見る（単元開示）</button>
+          <div class="reveal-box reveal-exp hidden" id="boxMathExp">
+            <div class="flex-between"><strong>📘 まとめた解説</strong><span class="badge badge-tag" id="txtMathUnit"></span></div>
+            <div id="txtMathExp" class="mt-8"></div>
+          </div>
+        </div>
+
+        <div id="mathMineWrap" class="hidden mt-12" style="background:var(--red-light);border:1px dashed var(--red-border);border-radius:10px;padding:9px;">
+          <div id="mathMineExist" class="hidden" style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:5px;"></div>
+          <div class="flex-gap">
+            <input type="text" id="mathMineInput" placeholder="💣 1行地雷メモ（例：真数条件忘れ）" style="flex:1;font-size:12.5px;padding:7px 9px;">
+            <button type="button" class="btn btn-xs btn-red-soft" data-action="save-mine">保存</button>
+          </div>
+        </div>
+
+        <div class="rate-grid">
+          <button type="button" class="rate-btn rate-ng" data-action="rate-item" data-rate="ng"><span class="sym">×</span><span class="lbl">まだ無理</span></button>
+          <button type="button" class="rate-btn rate-mid" data-action="rate-item" data-rate="mid"><span class="sym">△</span><span class="lbl">トリガー有</span></button>
+          <button type="button" class="rate-btn rate-ok" data-action="rate-item" data-rate="ok"><span class="sym">◎</span><span class="lbl">白紙完答</span></button>
+        </div>
+      </div>
+
+      <!-- Quiz / Flash / Sign Card -->
+      <div id="actQuizCard" class="card hidden">
+        <div class="flex-between">
+          <span class="badge badge-tag" id="actQuizMeta"></span>
+          <span class="badge badge-hall hidden" id="actComboBadge">🔥 0コンボ</span>
+        </div>
+        <div id="quizTimerBarWrap" class="bar-track mt-8 hidden"><div id="quizTimerBar" class="bar-fill" style="width:100%;background:var(--blue);"></div></div>
+
+        <div class="quiz-word" id="actQuizPrompt"></div>
+        <div id="actQuizSub" class="muted" style="text-align:center;margin-bottom:10px;"></div>
+
+        <div id="actChoicesWrap" class="hidden"></div>
+
+        <div id="actFlashWrap" class="hidden">
+          <button type="button" class="btn btn-blue-soft btn-full" id="btnFlashReveal" data-action="flash-reveal">👆 タップして答えを表示</button>
+          <div id="flashAnswerBox" class="reveal-box reveal-answer hidden" style="text-align:center;"></div>
+          <div id="flashRateGrid" class="rate-grid hidden">
+            <button type="button" class="rate-btn rate-ng" data-action="rate-item" data-rate="ng"><span class="sym">×</span><span class="lbl">無理</span></button>
+            <button type="button" class="rate-btn rate-mid" data-action="rate-item" data-rate="mid"><span class="sym">△</span><span class="lbl">詰まった</span></button>
+            <button type="button" class="rate-btn rate-ok" data-action="rate-item" data-rate="ok"><span class="sym">◎</span><span class="lbl">0.5秒即答</span></button>
+          </div>
+        </div>
+
+        <div id="actSignWrap" class="hidden">
+          <div class="grid-3">
+            <button type="button" class="btn btn-emerald-soft" style="padding:16px 6px;font-size:15px;" data-action="sign-ans" data-sign="+">👍 プラス</button>
+            <button type="button" class="btn" style="padding:16px 6px;font-size:15px;" data-action="sign-ans" data-sign="=">⚪ 中立</button>
+            <button type="button" class="btn btn-red-soft" style="padding:16px 6px;font-size:15px;" data-action="sign-ans" data-sign="-">👎 マイナス</button>
+          </div>
+        </div>
+
+        <div id="quizFeedbackBox" class="reveal-box reveal-exp hidden mt-8"></div>
+        <button type="button" class="btn btn-waseda btn-full mt-8 hidden" id="btnQuizNext" data-action="quiz-next">次へ ▶</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="prac-result" class="hidden">
+      <div class="card">
+        <div class="card-title">🏁 セット完了！お疲れさま</div>
+        <div class="grid-3" style="text-align:center;margin-bottom:10px;">
+          <div style="background:var(--emerald-light);padding:10px;border-radius:10px;color:var(--emerald);">
+            <div style="font-size:22px;font-weight:900;" id="resOk">0</div><div style="font-size:11px;font-weight:700;">◎ 完答</div>
+          </div>
+          <div style="background:var(--amber-light);padding:10px;border-radius:10px;color:var(--amber);">
+            <div style="font-size:22px;font-weight:900;" id="resMid">0</div><div style="font-size:11px;font-weight:700;">△ 迷い</div>
+          </div>
+          <div style="background:var(--red-light);padding:10px;border-radius:10px;color:var(--red);">
+            <div style="font-size:22px;font-weight:900;" id="resNg">0</div><div style="font-size:11px;font-weight:700;">× 要復習</div>
+          </div>
+        </div>
+        <div id="resExtraInfo" class="muted" style="text-align:center;margin-bottom:10px;"></div>
+        <div id="resDetailList"></div>
+        <div class="grid-2 mt-12">
+          <button type="button" class="btn" data-action="back-drill-setup">設定へ戻る</button>
+          <button type="button" class="btn btn-waseda" data-action="start-drill">もう1セット！</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: 📊 過去問 ================= -->
+  <section id="tab-past" class="tab-pane">
+    <div id="pastPinsBox"></div>
+
+    <div class="seg-row" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="pTab-sho" data-action="past-sub" data-sub="sho">早大商(数学型)</button>
+      <button type="button" class="seg-btn" id="pTab-graph" data-action="past-sub" data-sub="graph">📈 グラフ・もしも</button>
+      <button type="button" class="seg-btn" id="pTab-other" data-action="past-sub" data-sub="other">文・併願校</button>
+    </div>
+
+    <!-- 早大商 入力・コンプリート表 -->
+    <div id="pastPanel-sho">
+      <div id="shoVerdictBox"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📝 早大商 スコア入力・逆算</span>
+          <span class="badge badge-tag" id="shoScaleBadge">180点満点</span>
+        </div>
+
+        <div class="grid-2 form-group">
+          <div><label class="form-label">年度</label><select id="shoYearSel"></select></div>
+          <div>
+            <label class="form-label">配点方式</label>
+            <select id="shoSysSel">
+              <option value="180">180点満点（英60・国60・数60）</option>
+              <option value="200">200点満点（英80・国60・数60）</option>
+            </select>
+          </div>
+        </div>
+        <div class="muted" id="shoYearInfo" style="background:var(--card-sub);padding:7px 10px;border-radius:8px;margin-bottom:10px;"></div>
+
+        <div class="form-group">
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" id="inM-frac" data-action="set-inmode" data-mode="frac">正答数 / 設問数</button>
+            <button type="button" class="seg-btn" id="inM-pct" data-action="set-inmode" data-mode="pct">正答率 (%)</button>
+          </div>
+        </div>
+
+        <!-- 英語 -->
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;">
+          <div class="flex-between" style="margin-bottom:5px;">
+            <strong style="font-size:13.5px;">🇬🇧 英語 <span class="muted" id="engMaxTxt">(60点換算)</span></strong>
+            <select id="engTimeSel" style="width:auto;padding:3px 7px;font-size:11.5px;">
+              <option value="75分圧縮">75分圧縮</option>
+              <option value="90分本番">90分本番</option>
+            </select>
+          </div>
+          <div class="grid-2" id="engFracW">
+            <input type="number" step="0.1" id="engNum" placeholder="正答数 (例:42)" data-live="sho">
+            <input type="number" step="0.1" id="engDen" placeholder="設問数 (例:60)" data-live="sho">
+          </div>
+          <div id="engPctW" class="hidden"><input type="number" step="0.1" id="engPct" placeholder="時間内 正答率 %" data-live="sho"></div>
+          <input type="number" step="0.1" id="engExtraPct" placeholder="（任意）時間外解き直し込みの正答率 %" data-live="sho" class="mt-8" style="font-size:12px;padding:6px 9px;">
+        </div>
+
+        <!-- 国語 -->
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;">
+          <div class="flex-between" style="margin-bottom:5px;">
+            <strong style="font-size:13.5px;">🇯🇵 国語 <span class="muted">(60点)</span></strong>
+            <span class="muted" id="jpnAvgTxt"></span>
+          </div>
+          <div class="grid-2" id="jpnFracW">
+            <input type="number" step="0.1" id="jpnNum" placeholder="正答数 (例:19)" data-live="sho">
+            <input type="number" step="0.1" id="jpnDen" placeholder="設問数 (例:27)" data-live="sho">
+          </div>
+          <div id="jpnPctW" class="hidden"><input type="number" step="0.1" id="jpnPct" placeholder="国語 正答率 %" data-live="sho"></div>
+          <input type="text" id="jpnBreakMemo" placeholder="（任意）現代文/古漢 内訳メモ（例：現代文75%・古漢60%）" class="mt-8" style="font-size:12px;padding:6px 9px;">
+        </div>
+
+        <!-- 数学 -->
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <div class="flex-between" style="margin-bottom:5px;">
+            <strong style="font-size:13.5px;">📐 数学 <span class="muted">(60点)</span></strong>
+            <span class="muted" id="mathAvgTxt"></span>
+          </div>
+          <div class="grid-2" id="mathFracW">
+            <input type="number" step="0.1" id="mathNum" placeholder="得点/正答 (例:24)" data-live="sho">
+            <input type="number" step="0.1" id="mathDen" placeholder="満点/設問 (例:60)" data-live="sho">
+          </div>
+          <div id="mathPctW" class="hidden"><input type="number" step="0.1" id="mathPct" placeholder="数学 正答率 %" data-live="sho"></div>
+        </div>
+
+        <div class="form-group"><label class="form-label">敗因・気づき</label><input type="text" id="shoMemo" placeholder="例：古漢の主語・敬語で3問落とした"></div>
+        <div class="form-group"><label class="form-label">📌 次への1ルール（デジタル付箋＆鉄則カンペに自動登録）</label><input type="text" id="shoRule" placeholder="例：未知語は+/-で流し、根拠の文だけ精読する"></div>
+
+        <input type="hidden" id="shoEditId" value="">
+        <div class="flex-gap">
+          <button type="button" class="btn btn-waseda" style="flex:1;" id="shoSaveBtn" data-action="save-sho">💾 保存する</button>
+          <button type="button" class="btn hidden" id="shoCancelBtn" data-action="cancel-sho">キャンセル</button>
+        </div>
+      </div>
+
+      <!-- 年度別コンプリート表 -->
+      <div class="card">
+        <div class="card-title">🏆 2016〜2026 年度別コンプリート表 <span class="muted">行タップで入力/追記</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>年度</th><th>英語</th><th>国語</th><th>数学</th><th>判定</th></tr>
+            </thead>
+            <tbody id="completeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- グラフ＆もしもシミュレーター -->
+    <div id="pastPanel-graph" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>📈 全年度「0ライン(最低点)基準」トレンド</span>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-xs btn-waseda" id="trendSort-year" data-action="trend-sort" data-sort="year">年度順</button>
+            <button type="button" class="btn btn-xs" id="trendSort-date" data-action="trend-sort" data-sort="date">日付順</button>
+          </div>
+        </div>
+        <div class="muted" style="margin-bottom:6px;">0.0ライン＝その年の合格最低点。点線は回帰トレンド線（右肩上がりなら合格接近中！）</div>
+        <div class="graph-box" id="svgTrend0"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 年度別 推定標準化スコア vs 合格最低点</div>
+        <div class="graph-box" id="svgCompare"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 科目別 正答率推移（点線＝自分の目標／途中入力も即表示）</div>
+        <div class="graph-box" id="svgSubjPct"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔮 過去問「もしもシミュレーター」（勝率変化）</div>
+        <div id="whatIfVerdict" style="background:var(--waseda-light);border:1px solid var(--waseda-border);border-radius:10px;padding:10px;text-align:center;font-weight:800;color:var(--waseda);margin-bottom:10px;"></div>
+        <div class="form-group">
+          <div class="flex-between"><label class="form-label">📐 数学をあと</label><strong id="wiMathVal">+0%</strong></div>
+          <input type="range" id="wiMath" min="-10" max="40" value="0" style="width:100%;accent-color:var(--waseda);" data-wi="1">
+        </div>
+        <div class="form-group">
+          <div class="flex-between"><label class="form-label">🇬🇧 英語をあと</label><strong id="wiEngVal">+0%</strong></div>
+          <input type="range" id="wiEng" min="-10" max="30" value="0" style="width:100%;accent-color:var(--blue);" data-wi="1">
+        </div>
+        <div class="form-group">
+          <div class="flex-between"><label class="form-label">🇯🇵 国語をあと</label><strong id="wiJpnVal">+0%</strong></div>
+          <input type="range" id="wiJpn" min="-10" max="30" value="0" style="width:100%;accent-color:var(--emerald);" data-wi="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- 他学部・併願校 -->
+    <div id="pastPanel-other" class="hidden">
+      <div class="card">
+        <div class="card-title">🏫 早大文・文構・併願校 記録</div>
+        <div class="grid-2 form-group">
+          <div>
+            <label class="form-label">大学・学部</label>
+            <select id="othFac">
+              <option value="早大・文学部">早大・文学部</option>
+              <option value="早大・文化構想">早大・文化構想</option>
+              <option value="明治・商/政経">明治・商/政経</option>
+              <option value="立教・経営/文">立教・経営/文</option>
+              <option value="中央・経済">中央・経済</option>
+              <option value="日大・N方式">日大・N方式</option>
+            </select>
+          </div>
+          <div><label class="form-label">年度・回</label><input type="text" id="othYear" placeholder="例：2024年度"></div>
+        </div>
+        <div class="grid-2 form-group">
+          <div>
+            <label class="form-label">科目</label>
+            <select id="othSubj">
+              <option value="英語">英語</option><option value="国語">国語</option><option value="数学">数学</option><option value="3科目総合">3科目総合</option>
+            </select>
+          </div>
+          <div><label class="form-label">正答率 (%)</label><input type="number" step="0.1" id="othPct" placeholder="例：74.5"></div>
+        </div>
+        <div class="form-group"><label class="form-label">📌 次への1ルール</label><input type="text" id="othRule" placeholder="例：文構の要約は指示語から拾う"></div>
+        <button type="button" class="btn btn-blue btn-full" data-action="save-other">💾 併願記録を保存</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📈 併願校 正答率グラフ＆ログ</div>
+        <div class="graph-box" id="svgOtherPct" style="margin-bottom:10px;"></div>
+        <div id="otherLogList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: ⚙️ 管理 ================= -->
+  <section id="tab-manage" class="tab-pane">
+    <div class="seg-row" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="mTab-kanpe" data-action="man-sub" data-sub="kanpe">🛡️ 鉄則カンペ</button>
+      <button type="button" class="seg-btn" id="mTab-add" data-action="man-sub" data-sub="add">➕ 一括追加</button>
+      <button type="button" class="seg-btn" id="mTab-cfg" data-action="man-sub" data-sub="cfg">⚙️ 分析・設定</button>
+    </div>
+
+    <!-- 🛡️ 俺の鉄則カンペ -->
+    <div id="manPanel-kanpe">
+      <div class="card">
+        <div class="card-title">🛡️ 試験当日の電車で見る「俺の鉄則カンペ」</div>
+        <p class="muted" style="margin:0 0 10px 0;">過去問の「次への1ルール」と数学の「1行地雷メモ」を自動集約。手動のお守りメモも追加できます。</p>
+        <div class="flex-gap form-group">
+          <input type="text" id="manualKanpeIn" placeholder="お守り鉄則を手動追加（例：数学は5分止まったら次へ）" style="flex:1;">
+          <button type="button" class="btn btn-sm btn-waseda" data-action="add-kanpe">追加</button>
+        </div>
+        <div id="kanpeContent"></div>
+      </div>
+    </div>
+
+    <!-- ➕ 問題追加 -->
+    <div id="manPanel-add" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ Gemini 一括コピペ登録</span>
+          <select id="addSubjSel" style="width:auto;padding:4px 8px;font-size:12px;">
+            <option value="math">数学</option>
+            <option value="eng">英語難単語</option>
+            <option value="kobun">古文</option>
+            <option value="kanbun">漢文</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-sm btn-waseda btn-full" style="margin-bottom:8px;" data-action="copy-gemini-prompt">📋 選択教科のGemini専用プロンプトをコピー</button>
+        <textarea id="bulkPasteArea" placeholder="ここにGeminiの出力（JSON配列）を貼り付けてください..." style="min-height:110px;"></textarea>
+        <div class="grid-2 mt-8">
+          <button type="button" class="btn" data-action="clear-bulk">クリア</button>
+          <button type="button" class="btn btn-blue" data-action="import-bulk">⚡ まとめて登録</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🖼️ 数学1問手入力（図形画像添付対応）</div>
+        <div class="grid-2 form-group">
+          <select id="sMathDiff"><option value="B">応用B</option><option value="A">標準A</option></select>
+          <select id="sMathUnit">
+            <option value="整数">整数</option><option value="確率">確率</option><option value="微積">微積</option>
+            <option value="数列">数列</option><option value="図形と方程式">図形と方程式</option><option value="ベクトル">ベクトル</option><option value="三角・指数対数">三角・指数対数</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea id="sMathQ" placeholder="問題文（$x^2$ などLaTeX可）"></textarea></div>
+        <div class="form-group">
+          <label class="form-label">図形画像（任意・自動縮小）</label>
+          <input type="file" id="sMathImgFile" accept="image/*">
+          <img id="sMathImgPrev" class="problem-img hidden" style="max-height:140px;" alt="プレビュー">
+        </div>
+        <div class="form-group"><input type="text" id="sMathTrig" placeholder="💡 発想のトリガー"></div>
+        <div class="form-group"><input type="text" id="sMathAns" placeholder="✅ 解答"></div>
+        <div class="form-group"><textarea id="sMathExp" placeholder="📘 まとめた解説"></textarea></div>
+        <button type="button" class="btn btn-waseda btn-full" data-action="add-single-math">＋ 数学問題を登録</button>
+      </div>
+    </div>
+
+    <!-- ⚙️ 分析・設定 -->
+    <div id="manPanel-cfg" class="hidden">
+      <div class="card">
+        <div class="card-title">📊 数学 弱点単元ランキング（裏タグ集計）</div>
+        <div id="weakUnitRankBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 Googleカレンダー＆タスク GAS自動同期設定</div>
+        <div class="form-group"><label class="form-label">GAS Web App URL</label><input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+        <div class="form-group"><label class="form-label">合言葉トークン（初期値: waseda2026）</label><input type="text" id="cfgGasToken" placeholder="waseda2026"></div>
+        <button type="button" class="btn btn-blue btn-sm btn-full" data-action="save-gas-cfg">設定を保存して今すぐ同期</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏛️ 目標正答率＆公式データマスター</div>
+        <div class="grid-3 form-group">
+          <div><label class="form-label">目標 英語%</label><input type="number" id="cfgTgtEng"></div>
+          <div><label class="form-label">目標 国語%</label><input type="number" id="cfgTgtJpn"></div>
+          <div><label class="form-label">目標 数学%</label><input type="number" id="cfgTgtMath"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>年度</th><th>満点</th><th>最低点</th><th>英平均(80)</th><th>国平均</th><th>数平均</th><th>編集</th></tr></thead>
+            <tbody id="masterTblBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📚 全問題・単語 検索＆殿堂解除</div>
+        <div class="flex-gap form-group">
+          <select id="libSubjSel" style="width:auto;"><option value="math">数学</option><option value="eng">英語</option><option value="kobun">古文</option><option value="kanbun">漢文</option></select>
+          <input type="text" id="libSearchIn" placeholder="キーワード検索..." style="flex:1;">
+        </div>
+        <div id="libListBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💾 全データ JSONバックアップ＆復元</div>
+        <div class="grid-2 form-group">
+          <button type="button" class="btn btn-blue btn-sm" data-action="export-json">💾 ファイル保存</button>
+          <button type="button" class="btn btn-sm" data-action="copy-json">📋 JSONコピー</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-sm" data-action="trigger-import">📂 ファイル復元</button>
+          <button type="button" class="btn btn-sm" data-action="paste-import">📥 テキスト復元</button>
+        </div>
+        <input type="file" id="importJsonFile" accept=".json" class="hidden">
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" id="nav-plan" data-action="switch-tab" data-tab="plan"><span class="nav-icon">📅</span><span>予定</span></button>
+    <button type="button" class="nav-btn" id="nav-practice" data-action="switch-tab" data-tab="practice"><span class="nav-icon">🔥</span><span>演習</span></button>
+    <button type="button" class="nav-btn" id="nav-past" data-action="switch-tab" data-tab="past"><span class="nav-icon">📊</span><span>過去問</span></button>
+    <button type="button" class="nav-btn" id="nav-manage" data-action="switch-tab" data-tab="manage"><span class="nav-icon">⚙️</span><span>管理</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">確認</h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     1. OFFICIAL MASTER DATA (2016-2026)
+     ========================================================================== */
+  const DEFAULT_OFFICIAL = [
+    { year: 2026, maxTotal: 180, minScore: 111.8, engAvg80: 33.550, jpnAvg: 38.773, mathAvg: 7.805, memo: "英語超長文化・数学平均7.8点" },
+    { year: 2025, maxTotal: 180, minScore: 110.8, engAvg80: 36.688, jpnAvg: 35.837, mathAvg: 10.737, memo: "数学型最低点110.8" },
+    { year: 2024, maxTotal: 180, minScore: 109.0, engAvg80: 30.601, jpnAvg: 27.449, mathAvg: 8.560, memo: "国語・英語ともに難化" },
+    { year: 2023, maxTotal: 180, minScore: 109.05, engAvg80: 27.531, jpnAvg: 36.054, mathAvg: 7.182, memo: "英語語彙難化・数学過去最低級" },
+    { year: 2022, maxTotal: 180, minScore: 109.4, engAvg80: 38.593, jpnAvg: 37.252, mathAvg: 12.020, memo: "数学比較的標準" },
+    { year: 2021, maxTotal: 180, minScore: 107.6, engAvg80: 45.729, jpnAvg: 36.989, mathAvg: 9.897, memo: "数学型分離初年度" },
+    { year: 2020, maxTotal: 200, minScore: 127.45, engAvg80: 44.227, jpnAvg: 38.011, mathAvg: 9.504, memo: "方式分離前200点満点" },
+    { year: 2019, maxTotal: 200, minScore: 129.25, engAvg80: 39.559, jpnAvg: 37.676, mathAvg: 16.226, memo: "数学やや易化" },
+    { year: 2018, maxTotal: 200, minScore: 130.55, engAvg80: 36.775, jpnAvg: 36.663, mathAvg: 12.850, memo: "英語75分圧縮対象" },
+    { year: 2017, maxTotal: 200, minScore: 128.60, engAvg80: 44.789, jpnAvg: 31.131, mathAvg: 9.919, memo: "英語やや易化・数学難" },
+    { year: 2016, maxTotal: 200, minScore: 128.40, engAvg80: 35.894, jpnAvg: 25.381, mathAvg: 11.014, memo: "現代文超難化(平均42%)" }
+  ];
+
+  /* ==========================================================================
+     2. MATH PRESET (50問: 応用B 35問 + 標準A 15問)
+     ========================================================================== */
+  const MATH_RAW = [
+    ["m01","B","整数","$n$ を自然数とするとき、$3^{2n}-2^n$ が $7$ の倍数であることを示し、$3^{100}$ を $7$ で割った余りを求めよ。","合同式 $\\pmod 7$ で $3^2=9\\equiv 2$ に気づく。","余り $4$","$9^n-2^n\\equiv 2^n-2^n=0\\pmod 7$。$3^6\\equiv 1$ より $3^{100}=(3^6)^{16}\\cdot 3^4\\equiv 81\\equiv 4$。"],
+    ["m02","B","整数","自然数 $x\\le y\\le z$ が $\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}=1$ を満たす組 $(x,y,z)$ をすべて求めよ。","大小関係から最小の文字 $x$ を上から押さえる。","$(2,3,6),(2,4,4),(3,3,3)$","$1\\le\\frac{3}{x}\\Rightarrow x\\le 3$。$x=2,3$ で場合分け。"],
+    ["m03","B","整数","$\\frac{n^2+7n+16}{n+2}$ が整数となる自然数 $n$ をすべて求めよ。","分子を分母で割って次数下げ（帯分数化）。","$n=1,4$","$n+5+\\frac{6}{n+2}$ より $n+2=3,6$。"],
+    ["m04","B","整数","ガウス記号 $[x]$ について、$[2x]=x+1$ を満たす実数 $x$ をすべて求めよ。","左辺が整数 $\\Rightarrow$ 右辺 $x+1$ も整数 $\\Rightarrow x$ は整数確定。","$x=1$","$x$ が整数なので $2x=x+1\\Rightarrow x=1$。"],
+    ["m05","B","整数","$100!$ の素因数 $2$ の個数と、末尾に並ぶ $0$ の個数を求めよ。","ルジャンドルの公式 $\\sum [100/p^k]$。","素因数2は $97$ 個、末尾の0は $24$ 個","$50+25+12+6+3+1=97$。$20+4=24$。"],
+    ["m06","B","整数","$x^2-2xy+2y^2-4x+6y+5=0$ を満たす整数 $(x,y)$ をすべて求めよ。","1文字で平方完成して「平方の和＝定数」に持ち込む。","$(1,-1)$","$(x-y-2)^2+(y+1)^2=0\\Rightarrow y=-1,x=1$。"],
+    ["m07","A","整数","$x^2-y^2=45$ を満たす自然数 $(x,y)$ をすべて求めよ。","$(x+y)(x-y)=45$ に因数分解。","$(23,22),(9,6),(7,2)$","$(x+y,x-y)=(45,1),(15,3),(9,5)$ を解く。"],
+    ["m08","A","整数","5進法でも7進法でも3桁になる自然数は何個あるか。","$a$ 進法で3桁 $\\iff a^2\\le N<a^3$。","$76$ 個","$49\\le N\\le 124$ より $124-49+1=76$。"],
+    ["m09","B","確率","正四面体 $ABCD$ の頂点を1秒ごとに他の3頂点へ等確率で動く点 $P$ が、時刻0に $A$ にあるとき $n$ 秒後に $A$ にある確率 $p_n$ を求めよ。","対称性で「$A$($p_n$)」と「$A$以外($1-p_n$)」の2状態漸化式。","$\\frac{1}{4}\\{1+3(-\\frac{1}{3})^n\\}$","$p_{n+1}=\\frac{1}{3}(1-p_n), p_0=1$ を解く。"],
+    ["m10","B","確率","罹患率 $1\\%$ の検査で、罹患者が陽性になる確率 $95\\%$、非罹患者が陽性になる確率 $5\\%$。陽性者が実際罹患している確率は？","結果から原因を問うベイズの定理。","$\\frac{19}{118}$","$\\frac{0.01\\times 0.95}{0.01\\times 0.95+0.99\\times 0.05}=\\frac{19}{118}$。"],
+    ["m11","B","確率","$n$ 人（$n\\ge 3$）で1回じゃんけんをしてあいこになる確率を求めよ。","余事象「手がちょうど2種類で勝敗がつく」。","$1-\\frac{2^n-2}{3^{n-1}}$","$1-\\frac{3(2^n-2)}{3^n}$。"],
+    ["m12","B","確率","さいころを $n$ 回投げ、出た目の最大値が $5$、最小値が $2$ である確率を求めよ。","包除原理：$\\{2..5\\}$ から「5なし」「2なし」を引き「両方なし」を足す。","$\\frac{4^n-2\\cdot 3^n+2^n}{6^n}$","分子は $4^n-2\\cdot 3^n+2^n$。"],
+    ["m13","B","確率","白玉4個・赤玉6個の袋から同時に3個引くとき、白玉の個数の期待値を求めよ。","期待値の線形性 $E(X_1+X_2+X_3)=3E(X_1)$。","$\\frac{6}{5}$","$3\\times\\frac{4}{10}=\\frac{6}{5}$。"],
+    ["m14","B","確率","数直線の原点から表で $+1$、裏で $-1$ 動く。$-2$ に着く前に $3$ に着く確率は？","座標 $k$ からの勝率 $p_k$ は等差数列（$p_k=\\frac{p_{k+1}+p_{k-1}}{2}$）。","$\\frac{2}{5}$","$p_{-2}=0, p_3=1$ より $p_k=\\frac{k+2}{5}$。"],
+    ["m15","A","確率","$x+y+z=10$ の負でない整数解の個数と、正の整数解の個数を求めよ。","重複組合せ（丸と仕切り）。","負でない: $66$、正: $36$","${}_{12}\\mathrm{C}_2=66$、${}_9\\mathrm{C}_2=36$。"],
+    ["m16","A","確率","5人が1列に並ぶとき、特定の2人 $A,B$ が隣り合わない並べ方は何通りか。","全体 $5!$ から隣り合う $4!\\times 2!$ を引く。","$72$ 通り","$120-48=72$。"],
+    ["m17","B","微積","点 $(1,a)$ から曲線 $y=x^3-3x$ にちょうど3本の接線が引ける $a$ の範囲を求めよ。","接線の本数＝接点 $t$ の実数解の個数。定数分離 $a=g(t)$。","$-3<a<-2$","$a=-2t^3+3t^2-3$ の極小 $-3$、極大 $-2$ の間。"],
+    ["m18","B","微積","$0\\le a\\le 2$ のとき、$I(a)=\\int_0^2 |x^2-ax|\\,dx$ の最小値とそのときの $a$ を求めよ。","絶対値の符号変化点 $x=a$ で積分区間を分割。","$a=\\sqrt{2}$ で最小値 $\\frac{8-4\\sqrt{2}}{3}$","$I(a)=\\frac{1}{3}a^3-2a+\\frac{8}{3}$ を微分。"],
+    ["m19","B","微積","$f(x)=x^2+\\int_0^1 (x+t)f(t)\\,dt$ を満たす $f(x)$ を求めよ。","$x$ を積分の外に出し、定積分を $A,B$ とおいて連立。","$f(x)=x^2-5x-\\frac{17}{6}$","$\\frac{A}{2}-B=\\frac{1}{3}, -\\frac{A}{3}+\\frac{B}{2}=\\frac{1}{4}$ を解く。"],
+    ["m20","B","微積","放物線 $y=x^2$ と直線 $y=mx+1$ で囲まれた面積 $S(m)$ の最小値を求めよ。","$1/6$ 公式＋解と係数の関係 $(\\beta-\\alpha)^2=m^2+4$。","最小値 $\\frac{4}{3}$（$m=0$）","$\\beta-\\alpha\\ge 2$ より $S\\ge \\frac{8}{6}=\\frac{4}{3}$。"],
+    ["m21","B","微積","$y=x^2$ と $y=-(x-2)^2+a$ が共通接線を2本もつ $a$ の範囲を求めよ。","$y=2tx-t^2$ がもう一方に接する条件 $D=0$ が $t$ の2解をもつ。","$a<2$","$2t^2-4t+a=0$ の判別式 $4-2a>0$。"],
+    ["m22","B","微積","$y=x^3-3x^2$ と $y=mx$ が3点で交わり、囲まれる2つの面積が等しいときの $m$ は？","3次関数の変曲点 $(1,-2)$ を通る直線は面積を2等分する。","$m=-2$","$y''=6x-6=0$ より変曲点 $(1,-2)$ を代入。"],
+    ["m23","A","微積","$f(x)=x^3-3ax^2+3x$ が極値をもつ定数 $a$ の範囲を求めよ。","$f'(x)=0$ が異なる2実数解（$D>0$）。","$a<-1, 1<a$","$D/4=a^2-1>0$。"],
+    ["m24","A","微積","すべての $x\\ge 0$ で $x^3-3x+a\\ge 0$ となる定数 $a$ の範囲を求めよ。","$x\\ge 0$ での最小値が $0$ 以上。","$a\\ge 2$","$x=1$ で最小値 $a-2\\ge 0$。"],
+    ["m25","B","数列","$a_1=1, a_{n+1}=2a_n+3^n$ の一般項を求めよ。","両辺を $3^{n+1}$ で割って特性方程式型へ。","$a_n=3^n-2^n$","$b_n=a_n/3^n$ とおくと $b_{n+1}-1=\\frac{2}{3}(b_n-1)$。"],
+    ["m26","B","数列","$a_1=\\frac{1}{2}, a_{n+1}=\\frac{a_n}{2a_n+3}$ の一般項を求めよ。","分子が単項の分数型 $\\Rightarrow$ 両辺の逆数をとる。","$a_n=\\frac{1}{3^n-1}$","$b_n=1/a_n$ とおくと $b_{n+1}=3b_n+2$。"],
+    ["m27","B","数列","和 $S_n$ が $S_n=2a_n-n$ を満たす数列の一般項を求めよ。","$n\\ge 2$ で $a_n=S_n-S_{n-1}$。$n=1$ の確認必須。","$a_n=2^n-1$","$a_1=1$、$a_n=2a_{n-1}+1$ より $a_n=2^n-1$。"],
+    ["m28","B","数列","$a_1=1, a_2=5, a_{n+2}-5a_{n+1}+6a_n=0$ の一般項を求めよ。","特性方程式 $t^2-5t+6=0$ の2解 $2,3$ で2本の等比数列。","$a_n=3^n-2^n$","$a_{n+1}-2a_n=3^n$ と $a_{n+1}-3a_n=2^n$ を引く。"],
+    ["m29","B","数列","領域 $x\\ge 0, y\\ge 0, x+2y\\le 2n$ の格子点の個数を求めよ。","係数が大きい $y=k$ を固定して $x$ の個数を $\\sum$。","$(n+1)^2$","$\\sum_{k=0}^n (2n-2k+1)=(n+1)^2$。"],
+    ["m30","A","数列","$S_n=\\sum_{k=1}^n \\frac{1}{k(k+2)}$ を求めよ。","部分分数分解 $\\frac{1}{2}(\\frac{1}{k}-\\frac{1}{k+2})$。","$\\frac{n(3n+5)}{4(n+1)(n+2)}$","先頭2個と末尾2個が残る。"],
+    ["m31","A","数列","$S=\\sum_{k=1}^n k\\cdot 2^{k-1}$ を求めよ。","（等差）$\\times$（等比）は公比2を掛けてずらして引く。","$(n-1)2^n+1$","$S-2S=(2^n-1)-n\\cdot 2^n$。"],
+    ["m32","B","図形と方程式","実数 $t$ が動くとき、直線 $y=2tx-t^2$ の通過領域を求めよ。","逆像法：$t^2-2xt+y=0$ が実数解 $t$ をもつ条件 $D\\ge 0$。","$y\\le x^2$","$D/4=x^2-y\\ge 0$。"],
+    ["m33","B","図形と方程式","$x^2+y^2\\le 1$ のとき $\\frac{y-2}{x-3}$ の最大・最小を求めよ。","$=k$ とおくと $(3,2)$ を通る直線の傾き。中心との距離 $\\le 1$。","最大 $\\frac{3+\\sqrt{3}}{4}$、最小 $\\frac{3-\\sqrt{3}}{4}$","$8k^2-12k+3\\le 0$ を解く。"],
+    ["m34","B","図形と方程式","点 $(3,4)$ から円 $x^2+y^2=5$ に引いた2接線の接点 $A,B$ を結ぶ直線 $AB$ を求めよ。","極線の方程式は接線公式と同じ形 $px+qy=r^2$。","$3x+4y=5$","2接点がともに $3x+4y=5$ を満たす。"],
+    ["m35","B","図形と方程式","$x\\ge 0, y\\ge 0, x+2y\\le 4, 2x+y\\le 5$ のとき $x^2+y^2$ の最大値を求めよ。","原点からの距離の2乗。領域の頂点の最遠点を比較。","$\\frac{25}{4}$（$x=\\frac{5}{2},y=0$）","頂点 $(5/2,0),(2,1),(0,2)$ を比較。"],
+    ["m36","B","図形と方程式","2円 $x^2+y^2=4$ と $(x-3)^2+(y-4)^2=9$ の2交点と原点を通る円を求めよ。","円束 $kC_1+C_2=0$ に原点 $(0,0)$ を代入。","$x^2+y^2-\\frac{6}{5}x-\\frac{8}{5}y=0$","$k=4$ を代入して整理。"],
+    ["m37","A","図形と方程式","直線 $y=2x$ に関して点 $(4,3)$ と対称な点 $B$ を求めよ。","①中点が直線上、②垂直条件（傾きの積 $-1$）。","$B(0,5)$","$2p-q=-5, p+2q=10$ を連立。"],
+    ["m38","A","図形と方程式","円 $x^2+y^2=10$ と直線 $x+2y=5$ が切り取る弦の長さを求めよ。","中心との距離 $d$ を求め $2\\sqrt{r^2-d^2}$。","$2\\sqrt{5}$","$d=\\sqrt{5}$ より $2\\sqrt{10-5}=2\\sqrt{5}$。"],
+    ["m39","B","ベクトル","$O(0,0,0),A(1,0,1),B(0,1,1),C(1,1,0)$ を頂点とする四面体 $OABC$ の体積は？","正三角形 $\\triangle ABC$ と平面 $x+y+z=2$ への距離 $h$。","$\\frac{1}{3}$","$S=\\frac{\\sqrt{3}}{2}, h=\\frac{2}{\\sqrt{3}}$ より $V=\\frac{1}{3}$。"],
+    ["m40","B","ベクトル","$\\overrightarrow{OP}=s\\overrightarrow{OA}+t\\overrightarrow{OB}$ で $s,t\\ge 0, 2s+3t=1$ の存在範囲を述べよ。","係数の和を1に揃える：$(2s)(\\frac{1}{2}\\overrightarrow{OA})+(3t)(\\frac{1}{3}\\overrightarrow{OB})$。","辺 $OA$ の中点と $OB$ を $1:2$ に内分する点を結ぶ線分","$s'=2s, t'=3t$ とおけば線分。"],
+    ["m41","B","ベクトル","$|\\overrightarrow{OP}-\\overrightarrow{OA}|=2, |\\overrightarrow{OA}|=3$ のとき $\\overrightarrow{OP}\\cdot\\overrightarrow{OA}$ の最大・最小は？","$\\overrightarrow{OP}=\\overrightarrow{OA}+\\overrightarrow{AP}$ と分解。","最大 $15$、最小 $3$","$9+6\\cos\\theta$ より最大15、最小3。"],
+    ["m42","B","ベクトル","$\\triangle ABC$ で $AB=6, AC=4, \\angle A=120^\\circ$。$\\angle A$ の二等分線と $BC$ の交点 $D$ について $AD$ は？","面積の和 $\\triangle ABC=\\triangle ABD+\\triangle ACD$ で1発。","$\\frac{12}{5}$","$\\frac{1}{2}\\cdot 6\\cdot 4\\sin 120^\\circ=\\frac{1}{2}(6+4)AD\\sin 60^\\circ$。"],
+    ["m43","A","ベクトル","$\\vec{a}=(1,2), \\vec{b}=(2,-1)$ のとき $|\\vec{a}+t\\vec{b}|$ の最小値とそのときの $t$ は？","2乗して展開。$\\vec{a}\\cdot\\vec{b}=0$ なら一瞬。","$t=0$ で最小値 $\\sqrt{5}$","$5+5t^2\\ge 5$。"],
+    ["m44","A","ベクトル","$\\triangle ABC$ で $AB$ を $1:2$ に内分する点 $D$、$AC$ を $2:1$ に内分する点 $E$。$BE,CD$ の交点 $P$ は？","2直線上の点として $s,t$ の2通りで表し係数比較。","$\\overrightarrow{AP}=\\frac{1}{7}\\overrightarrow{AB}+\\frac{4}{7}\\overrightarrow{AC}$","$1-s=\\frac{1}{3}t, \\frac{2}{3}s=1-t$ を解く。"],
+    ["m45","B","三角・指数対数","$x^2-2ax+a+2=0$ が $0<x<3$ に少なくとも1つの実数解をもつ $a$ の範囲は？","①$f(0)f(3)<0$、②端点チェック、③2解とも内側。","$a<-2, a\\ge 2$","3ケースの和集合をとる。"],
+    ["m46","B","三角・指数対数","$y=\\sin 2\\theta+2(\\sin\\theta+\\cos\\theta)$ ($0\\le\\theta<2\\pi$) の最大・最小は？","$t=\\sin\\theta+\\cos\\theta$ とおくと $\\sin 2\\theta=t^2-1$。変域 $-\\sqrt{2}\\le t\\le\\sqrt{2}$。","最大 $1+2\\sqrt{2}$、最小 $-2$","$y=(t+1)^2-2$。"],
+    ["m47","B","三角・指数対数","$\\log_{10}2=0.3010, \\log_{10}3=0.4771$ のとき $6^{20}$ の桁数と最高位の数字は？","常用対数を整数部 $m$ と小数部 $\\alpha$ に分解。","$16$ 桁、最高位は $3$","$15.562$ より16桁、$\\log_{10}3<0.562<\\log_{10}4$。"],
+    ["m48","A","三角・指数対数","対数不等式 $\\log_2(x-1)+\\log_2(x-3)<3$ を解け。","最初に真数条件 $x>3$！","$3<x<5$","$(x-1)(x-3)<8$ と $x>3$ の共通範囲。"],
+    ["m49","A","三角・指数対数","方程式 $4^x-5\\cdot 2^x+4=0$ を解け。","$t=2^x>0$ とおく。","$x=0, 2$","$(t-1)(t-4)=0$。"],
+    ["m50","A","三角・指数対数","$0\\le\\theta<2\\pi$ で $\\sin\\theta-\\sqrt{3}\\cos\\theta=1$ を解け。","三角関数の合成 $2\\sin(\\theta-\\frac{\\pi}{3})=1$。","$\\theta=\\frac{\\pi}{2}, \\frac{7}{6}\\pi$","$\\theta-\\frac{\\pi}{3}=\\frac{\\pi}{6},\\frac{5}{6}\\pi$。"]
+  ];
+
+  /* ==========================================================================
+     3. ENGLISH HARD VOCAB PRESET (265語)
+     ========================================================================== */
+  const ENG_RAW_STR = `
+ubiquitous|形|至る所にある|everywhere / widespread|=
+ephemeral|形|はかない、一時的な|short-lived / transient|-
+pragmatic|形|実用的な、現実的な|practical / realistic|+
+ambiguous|形|曖昧な|vague / unclear|-
+mitigate|動|緩和する、和らげる|alleviate / lessen|+
+exacerbate|動|悪化させる|worsen / aggravate|-
+alleviate|動|軽減する|ease / relieve|+
+bolster|動|強化する、支える|strengthen / support|+
+undermine|動|弱体化させる、損なう|weaken / sabotage|-
+corroborate|動|裏付ける|confirm / verify|+
+refute|動|反駁する、論破する|disprove / rebut|-
+disseminate|動|広める、普及させる|spread / circulate|=
+proliferate|動|急増する|multiply / surge|=
+dwindle|動|減少する、衰退する|shrink / decline|-
+stagnate|動|停滞する|remain idle / halt|-
+fluctuate|動|変動する|vary / oscillate|=
+consolidate|動|統合する、強固にする|merge / solidify|+
+scrutinize|動|精査する|examine closely|=
+elucidate|動|解明する、明確にする|clarify / explain|+
+obfuscate|動|曖昧にする、混乱させる|obscure / confuse|-
+ameliorate|動|改善する|improve / better|+
+deteriorate|動|悪化する|worsen / degrade|-
+eradicate|動|根絶する|eliminate / wipe out|+
+foster|動|育成する、促進する|encourage / nurture|+
+impede|動|妨げる|hinder / obstruct|-
+facilitate|動|促進する、容易にする|assist / ease|+
+preclude|動|妨げる、排除する|prevent / rule out|-
+instigate|動|扇動する、引き起こす|provoke / trigger|-
+curb|動|抑制する|restrain / control|=
+circumvent|動|回避する、迂回する|bypass / evade|=
+substantiate|動|実証する|prove / validate|+
+repudiate|動|拒絶する、否認する|reject / renounce|-
+vindicate|動|正当性を立証する|justify / clear|+
+vilify|動|中傷する|defame / malign|-
+extol|動|激賞する|praise / acclaim|+
+disparage|動|軽蔑する、けなす|belittle / criticize|-
+condone|動|大目に見る、黙認する|overlook / tolerate|-
+reprimand|動|叱責する|scold / rebuke|-
+placate|動|なだめる|appease / soothe|+
+appease|動|なだめる、譲歩する|pacify / calm|+
+alienate|動|疎外する|estrange / isolate|-
+emulate|動|見習う、張り合う|imitate / rival|+
+usurp|動|簒奪する、奪う|seize / take over|-
+relinquish|動|放棄する|give up / surrender|-
+espouse|動|支持する、採用する|adopt / advocate|+
+advocate|動|提唱する、擁護する|support / champion|+
+deplore|動|深く嘆く、非難する|lament / condemn|-
+lament|動|嘆く|mourn / grieve|-
+reconcile|動|和解させる、調和させる|resolve / harmonize|+
+reiterate|動|繰り返す|repeat / restate|=
+digress|動|本題からそれる|stray / deviate|-
+deviate|動|逸脱する|diverge / depart|-
+converge|動|収束する、集まる|meet / unite|=
+diverge|動|分岐する、異なる|split / differ|=
+permeate|動|浸透する|penetrate / saturate|=
+pervade|動|蔓延する、満ちる|spread through|=
+transcend|動|超越する|surpass / exceed|+
+surpass|動|上回る|exceed / outdo|+
+eclipse|動|凌駕する、影を薄くする|outshine / overshadow|=
+supersede|動|取って代わる|replace / supplant|=
+supplant|動|取って代わる|replace / displace|=
+augment|動|増大させる|increase / boost|+
+curtail|動|削減する、短縮する|cut back / reduce|-
+abridge|動|要約する、短縮する|shorten / condense|=
+embellish|動|装飾する、誇張する|decorate / exaggerate|=
+fabricate|動|でっち上げる|invent / forge|-
+feign|動|〜のふりをする|pretend / fake|-
+evade|動|逃れる、回避する|avoid / dodge|-
+elude|動|巧妙に逃れる|escape / evade|-
+allude|動|ほのめかす|hint at / refer to|=
+infer|動|推論する|deduce / conclude|=
+extrapolate|動|外挿する、推定する|project / infer|=
+postulate|動|仮定する|assume / hypothesize|=
+stipulate|動|規定する、明記する|specify / require|=
+mandate|動|義務づける|order / require|=
+coerce|動|強制する|force / compel|-
+compel|動|強いる|force / oblige|=
+induce|動|誘発する、説得する|cause / persuade|=
+deter|動|抑止する|discourage / prevent|=
+thwart|動|阻止する、妨害する|foil / frustrate|-
+hamper|動|妨げる|hinder / obstruct|-
+stifle|動|抑圧する、息苦しくする|suppress / suffocate|-
+quell|動|鎮圧する、静める|suppress / calm|=
+kindle|動|かき立てる、火をつける|ignite / spark|+
+galvanize|動|奮い立たせる|stimulate / spur|+
+catalyze|動|促進する|accelerate / trigger|+
+precipitate|動|急激に引き起こす|trigger / hasten|-
+culminate|動|最高潮に達する|peak / climax|=
+wane|動|衰える、欠ける|decline / fade|-
+ebbing|形|衰退しつつある|declining / receding|-
+resilient|形|回復力のある、強靭な|tough / adaptable|+
+tenacious|形|粘り強い|persistent / determined|+
+meticulous|形|細心の、几帳面な|thorough / precise|+
+fastidious|形|気難しい、細部にこだわる|fussy / meticulous|-
+stringent|形|厳格な|strict / rigorous|=
+lenient|形|寛大な|tolerant / mild|+
+arbitrary|形|恣意的な、独断的な|random / capricious|-
+capricious|形|気まぐれな|fickle / unpredictable|-
+erratic|形|不規則な、気まぐれな|irregular / unstable|-
+volatile|形|不安定な、揮発性の|unstable / explosive|-
+precarious|形|不安定な、危うい|risky / insecure|-
+tenuous|形|希薄な、根拠が弱い|weak / flimsy|-
+plausible|形|もっともらしい|believable / credible|+
+credible|形|信頼できる|reliable / trustworthy|+
+dubious|形|疑わしい|doubtful / questionable|-
+skeptical|形|懐疑的な|doubtful / cynical|-
+cynical|形|冷笑的な|distrustful / pessimistic|-
+complacent|形|自己満足した|self-satisfied / smug|-
+apathetic|形|無関心な|indifferent / unconcerned|-
+indifferent|形|無関心な|unconcerned / apathetic|-
+altruistic|形|利他的な|selfless / charitable|+
+benevolent|形|慈悲深い|kind / generous|+
+malevolent|形|悪意のある|malicious / evil|-
+malicious|形|悪意のある|spiteful / hostile|-
+hostile|形|敵対的な|antagonistic / unfriendly|-
+amicable|形|友好的な|friendly / cordial|+
+cordial|形|心のこもった|warm / friendly|+
+candid|形|率直な|frank / honest|+
+blunt|形|無愛想な、率直な|direct / abrupt|-
+taciturn|形|無口な|quiet / reserved|=
+reticent|形|口数が少ない|reserved / reluctant|=
+loquacious|形|おしゃべりな|talkative / verbose|-
+verbose|形|冗長な|wordy / long-winded|-
+succinct|形|簡潔な|concise / brief|+
+concise|形|簡潔な|brief / compact|+
+lucid|形|明晰な、わかりやすい|clear / coherent|+
+coherent|形|一貫した、筋の通った|logical / consistent|+
+eloquent|形|雄弁な|articulate / expressive|+
+articulate|形|明瞭に話す|eloquent / clear|+
+obscure|形|曖昧な、無名の|unclear / unknown|-
+cryptic|形|謎めいた|mysterious / enigmatic|-
+enigmatic|形|謎めいた|puzzling / mysterious|=
+esoteric|形|難解な、秘伝の|obscure / specialized|-
+abstruse|形|難解な|difficult / complex|-
+mundane|形|ありふれた、世俗的な|ordinary / routine|-
+banal|形|陳腐な|trite / commonplace|-
+trite|形|ありふれた|cliché / unoriginal|-
+novel|形|斬新な|new / original|+
+innovative|形|革新的な|groundbreaking / creative|+
+obsolete|形|時代遅れの|outdated / archaic|-
+archaic|形|古めかしい|ancient / outdated|-
+anachronistic|形|時代錯誤の|outdated / misplaced|-
+nascent|形|初期の、生まれつつある|emerging / fledgling|+
+fledgling|形|駆け出しの|inexperienced / emerging|=
+rudimentary|形|初歩的な、未発達な|basic / elementary|-
+intricate|形|複雑な|complex / elaborate|=
+convoluted|形|入り組んだ、難解な|complicated / tangled|-
+labyrinthine|形|迷宮のような|complex / maze-like|-
+superficial|形|表面的な|shallow / cursory|-
+cursory|形|大雑把な、ぞんざいな|hasty / superficial|-
+profound|形|深遠な、深刻な|deep / intense|+
+salient|形|顕著な、重要な|prominent / notable|+
+prominent|形|目立つ、著名な|conspicuous / leading|+
+conspicuous|形|人目を引く|noticeable / obvious|=
+blatant|形|露骨な|flagrant / obvious|-
+flagrant|形|目に余る、露骨な|blatant / outrageous|-
+overt|形|公然の|open / explicit|=
+covert|形|秘密の|secret / hidden|-
+clandestine|形|秘密の、内密の|secret / furtive|-
+surreptitious|形|こっそりした|stealthy / secret|-
+tacit|形|暗黙の|unspoken / implicit|=
+implicit|形|暗黙の|implied / unspoken|=
+explicit|形|明確な|clear / direct|+
+inherent|形|固有の、内在する|intrinsic / innate|=
+intrinsic|形|本質的な|inherent / essential|=
+extrinsic|形|外的な|external / outside|=
+innate|形|生まれつきの|inborn / inherent|=
+indigenous|形|土着の、固有の|native / local|=
+endemic|形|特定の地域に固有の|native / prevalent|=
+prevalent|形|広く普及した|widespread / common|=
+rampant|形|蔓延した、猛威を振るう|unchecked / widespread|-
+pervasive|形|広く行き渡った|ubiquitous / widespread|=
+sporadic|形|散発的な|occasional / intermittent|-
+intermittent|形|断続的な|periodic / sporadic|=
+perpetual|形|永続的な|endless / continuous|=
+incessant|形|絶え間ない|nonstop / relentless|-
+relentless|形|容赦ない、絶え間ない|unyielding / persistent|-
+imminent|形|差し迫った|impending / approaching|-
+impending|形|差し迫った|imminent / looming|-
+inevitable|形|避けられない|unavoidable / certain|=
+inexorable|形|容赦ない、止められない|unstoppable / relentless|-
+irrevocable|形|取り消せない|irreversible / final|-
+immutable|形|不変の|unchangeable / permanent|=
+malleable|形|柔軟な、影響されやすい|flexible / pliable|+
+rigid|形|厳格な、硬直した|stiff / inflexible|-
+adamant|形|断固とした|firm / unyielding|=
+obstinate|形|頑固な|stubborn / headstrong|-
+intransigent|形|非妥協的な|uncompromising / stubborn|-
+compliant|形|従順な、準拠した|obedient / yielding|=
+docile|形|おとなしい、従順な|submissive / tame|=
+subversive|形|破壊的な、転覆を図る|rebellious / disruptive|-
+orthodox|形|正統派の|conventional / traditional|=
+unorthodox|形|型破りな|unconventional / unusual|=
+eccentric|形|風変わりな|quirky / odd|=
+pragmatism|名|実用主義|practicality|+
+dogma|名|教義、独断|doctrine / creed|-
+paradigm|名|枠組み、規範|model / framework|=
+dichotomy|名|二分法、対立|division / contrast|=
+paradox|名|逆説、矛盾|contradiction / irony|=
+anomaly|名|異常、例外|irregularity / oddity|-
+aberration|名|逸脱、異常|deviation / anomaly|-
+discrepancy|名|不一致、食い違い|difference / mismatch|-
+disparity|名|格差、不均衡|inequality / gap|-
+inequity|名|不公平|unfairness / bias|-
+bias|名|偏見、偏向|prejudice / slant|-
+prejudice|名|先入観、偏見|bias / bigotry|-
+stigma|名|汚名、偏見|shame / disgrace|-
+taboo|名|禁忌|prohibition / ban|-
+consensus|名|合意|agreement / accord|+
+concord|名|調和、一致|harmony / agreement|+
+discord|名|不和、不一致|conflict / strife|-
+contention|名|論争、主張|dispute / argument|-
+controversy|名|論争|debate / dispute|-
+friction|名|摩擦、軋轢|conflict / tension|-
+impasse|名|行き詰まり|deadlock / stalemate|-
+stalemate|名|膠着状態|deadlock / standstill|-
+quandary|名|困惑、ジレンマ|dilemma / predicament|-
+predicament|名|苦境|plight / dilemma|-
+plight|名|苦境、窮状|trouble / ordeal|-
+adversity|名|逆境|hardship / misfortune|-
+calamity|名|大災害、惨事|disaster / catastrophe|-
+catastrophe|名|大惨事|disaster / tragedy|-
+debacle|名|大失敗、崩壊|fiasco / collapse|-
+fiasco|名|大失敗|failure / disaster|-
+fallacy|名|誤謬、誤った考え|misconception / error|-
+delusion|名|妄想、錯覚|illusion / fantasy|-
+mirage|名|蜃気楼、幻想|illusion / fantasy|-
+facade|名|見せかけ、正面|front / pretense|-
+pretext|名|口実|excuse / pretense|-
+rhetoric|名|修辞、美辞麗句|oratory / discourse|=
+nuance|名|微妙な差異|subtlety / shade|=
+subtlety|名|繊細さ、微妙な点|nuance / delicacy|+
+catalyst|名|触媒、きっかけ|spark / stimulus|+
+impetus|名|原動力、はずみ|momentum / drive|+
+incentive|名|動機、報奨|motivation / stimulus|+
+deterrent|名|抑止力|disincentive / obstacle|=
+panacea|名|万能薬|cure-all / remedy|+
+remedy|名|治療法、解決策|cure / solution|+
+antidote|名|解毒剤、対抗策|remedy / countermeasure|+
+plethora|名|過剰、たくさん|excess / abundance|=
+myriad|名|無数|countless / multitude|=
+surplus|名|余剰、黒字|excess / overflow|+
+deficit|名|不足、赤字|shortfall / shortage|-
+dearth|名|欠乏、不足|scarcity / lack|-
+scarcity|名|不足、希少性|shortage / dearth|-
+paucity|名|少量、欠乏|scarcity / insufficiency|-
+affluence|名|裕福さ|wealth / prosperity|+
+opulence|名|豪奢、富裕|luxury / wealth|+
+austerity|名|緊縮、質素|strictness / frugality|-
+frugality|名|倹約|thrift / economy|+
+extravagance|名|浪費、贅沢|luxury / excess|-
+complacency|名|自己満足|smugness / apathy|-
+apathy|名|無関心|indifference / lethargy|-
+lethargy|名|無気力、倦怠|sluggishness / fatigue|-
+inertia|名|慣性、無気力|inactivity / stagnation|-
+momentum|名|勢い、弾み|impetus / thrust|+
+trajectory|名|軌道、推移|path / course|=
+threshold|名|しきい値、境界|brink / limit|=
+pinnacle|名|頂点|peak / summit|+
+zenith|名|頂点、絶頂|peak / apex|+
+nadir|名|どん底|lowest point / bottom|-
+remnant|名|残り、名残|remains / vestige|=
+vestige|名|痕跡、名残|trace / remnant|=
+precursor|名|先駆け、前兆|forerunner / herald|=
+harbinger|名|前兆、先触れ|omen / forerunner|=
+omen|名|前兆|sign / portent|=
+ramification|名|派生的な結果、影響|consequence / outcome|-
+repercussion|名|悪影響、反響|consequence / backlash|-
+backlash|名|強い反発|reaction / recoil|-
+aftermath|名|余波、直後の影響|consequence / wake|-
+precedent|名|前例|example / model|=
+prerogative|名|特権|privilege / right|=
+autonomy|名|自律、自治|independence / self-rule|+
+sovereignty|名|主権|authority / supremacy|=
+hegemony|名|覇権|dominance / supremacy|=
+monopoly|名|独占|exclusive control|-
+oligarchy|名|寡頭制|rule by few|-
+bureaucracy|名|官僚制|administration / red tape|-
+hierarchy|名|階層制度|ranking / pecking order|=
+status quo|名|現状|current state|=
+zeitgeist|名|時代精神|spirit of the times|=
+ethos|名|気風、道徳観|spirit / character|=
+morale|名|士気|spirit / confidence|+
+integrity|名|誠実さ、完全性|honesty / wholeness|+
+veracity|名|真実性|truthfulness / accuracy|+
+credibility|名|信頼性|trustworthiness / belief|+
+authenticity|名|真正さ、本物であること|genuineness / validity|+
+legitimacy|名|正当性|validity / legality|+
+`;
+
+  /* ==========================================================================
+     4. KOBUN (36問) & KANBUN (36問) PRESETS
+     ========================================================================== */
+  const KOBUN_RAW_STR = `
+識別「に」：体言＋に|識別|断定の助動詞「なり」の連用形／格助詞|文脈で「〜であって」なら断定
+識別「に」：連用形＋に＋き/けり/たり|識別|完了の助動詞「ぬ」の連用形|「〜てしまった」と訳す
+識別「なむ」：未然形＋なむ|識別|他への願望の終助詞（〜てほしい）|主語は相手・第三者
+識別「なむ」：連用形＋なむ|識別|強意「ぬ」＋推量「む」（きっと〜だろう）|「ぬ」の未然形「な」＋「む」
+識別「なむ」：体言・連用形・助詞＋なむ|識別|強意の係助詞（結びは連体形）|訳さなくてよい強調
+識別「る・らる」：打消を伴う|識別|可能（〜できる）|「〜できない」が最頻出
+識別「る・らる」：心情語（思ふ・泣く等）|識別|自発（自然と〜される）|自然と涙が出る等
+識別「る・らる」：高貴な人が主語|識別|尊敬（〜なさる）|「給ふ」と併用で最高敬語
+識別「ぬ」：未然形＋ぬ|識別|打消の助動詞「ず」の連体形|下に体言や係り結び
+識別「ぬ」：連用形＋ぬ|識別|完了の助動詞「ぬ」の終止形|「〜てしまった」
+識別「ね」：未然形＋ね|識別|打消「ず」の已然形|「こそ〜ね」の結び
+識別「ね」：連用形＋ね|識別|完了「ぬ」の命令形|「〜てしまえ」
+識別「なり」：終止形＋なり|識別|伝聞・推定（〜そうだ・〜ようだ）|聴覚表現（音・声）と相性◎
+識別「なり」：体言・連体形＋なり|識別|断定（〜である）／存在（〜にある）|場所の語の下なら存在
+敬語「給ふ（四段）」|敬語|尊敬語（お〜になる）|動作主への敬意
+敬語「給ふ（下二段）」|敬語|謙譲語（〜させていただく）|「思ふ・見る・聞く」に付き話し手へ謙譲
+敬語「奉る」|敬語|謙譲語（差し上げる・お〜申し上げる）|動作の対象（受け手）への敬意
+敬語「聞ゆ」|敬語|謙譲語（申し上げる・お〜申し上げる）|「言ふ」の謙譲＋補助動詞
+敬語「参る」|敬語|謙譲語（参上する・差し上げる）|「飲食する・着る」の尊敬もある
+敬語「侍り・候ふ」|敬語|丁寧語（〜です・ます）／謙譲（お仕えする）|会話文・手紙文の聞き手への敬意
+敬語「おはす・おはします」|敬語|尊敬語（いらっしゃる）|「あり・をり・行く・来」の尊敬
+敬語「召す」|敬語|尊敬語（お呼びになる・お召しになる）|「呼ぶ・着る・食べる・乗る」の尊敬
+敬語「啓す・奏す」|敬語|謙譲語（申し上げる）|奏す＝帝へ、啓す＝皇后・東宮へ
+敬語「賜ふ・賜はる」|敬語|賜ふ＝尊敬（お与えになる）、賜はる＝謙譲（頂戴する）|主語の向きが逆なので超頻出
+多義語「あさまし」|多義語|驚きあきれるほどだ（善悪どちらも）|現代の「浅ましい」より広い
+多義語「あやし」|多義語|①不思議だ ②身分が低い ③みすぼらしい|文脈でプラス・マイナス切替
+多義語「いみじ」|多義語|①たいそう素晴らしい ②ひどい・甚だしい|程度が極端（善悪両用）
+多義語「うつくし」|多義語|かわいらしい（幼いものへの愛着）|現代の「美しい」は「きよし・うららか」
+多義語「おどろく」|多義語|①ハッと気づく ②目が覚める|現代の「びっくり」だけではない
+多義語「かなし」|多義語|①いとしい・かわいい ②悲しい|恋文・親子なら「いとしい」
+多義語「なまめかし」|多義語|優雅で上品だ・みずみずしい|現代の「色っぽい」とは別
+多義語「ねんず（念ず）」|多義語|①我慢する ②祈る|「こらえる」が早大頻出
+多義語「はかなし」|多義語|①ちょっとした・つまらない ②頼りない・無常だ|「はかなき事」＝ちょっとした事
+多義語「やうやう」|多義語|だんだん・ようやく|「ようやく」より「だんだん」が基本
+多義語「ゆかし」|多義語|見たい・聞きたい・知りたい|「行く」派生＝心が引かれる
+多義語「わびし」|多義語|つらい・やりきれない・みすぼらしい|気力を失うニュアンス
+`;
+
+  const KANBUN_RAW_STR = `
+安・焉・悪・胡・奚・何（＋乎・哉）|反語|いづくんぞ〜んや（どうして〜だろうか、いや〜ない）|反語か疑問かは文脈で確定
+豈〜乎（哉）|反語|あに〜んや（どうして〜だろうか、いや〜ない）|ほぼ100%反語！
+何以〜為|反語|なにをもって〜せん（どうして〜しようか、いやしない）|「為」は置き字扱い
+不亦〜乎|反語|また〜ずや（なんと〜ではないか）|詠嘆を含む反語（＝大いに〜だ）
+敢不〜|反語|あへて〜ざらんや（どうして〜しないだろうか、必ず〜する）|「敢」＋打消＝強い肯定
+況〜乎|抑揚|いはんや〜をや（まして〜はなおさらだ）|前に「且猶（すらなほ）」が来る
+且猶〜況〜乎|抑揚|すらなほ〜、いはんや〜をや（〜でさえ〜だ、まして〜はなおさら）|早大漢文の王道構文
+唯（只・但・独）〜耳（而已）|限定|ただ〜のみ（ただ〜だけだ）|文末の「耳・而已・矣」とセット
+非唯〜又〜|累加|ただ〜のみにあらず、また〜（〜だけでなく、また〜）|英語の not only A but also B
+不唯〜亦〜|累加|ただ〜のみならず、また〜（〜だけでなく、また〜）|「唯」の代わりに「独・特・翅」も
+不常（不必・不尽・不皆）|部分否定|つねには〜ず（いつも〜とは限らない）|「不」が先＝部分否定
+常不（必不・尽不・皆不）|全部否定|つねに〜ず（いつも〜ない）|「不」が後＝全部否定
+非不〜|二重否定|〜ざるにあらず（〜しないわけではない）|強い肯定／消極的肯定
+無不〜|二重否定|〜ざるはなし（〜しないものはない）|＝すべて〜する
+不可不〜|二重否定|〜ざるべからず（〜しなければならない）|義務の二重否定
+使・令・教・遣 A B|使役|AをしてBしむ（AにBさせる）|Aに「をして」、Bを未然形＋しむ
+見・被 V|受身|Vらる（Vされる）|「見」が動詞の前なら受身！
+為 A 所 V|受身|AのVするところとなる（AにVされる）|早大最頻出の受身構文
+将（且）|再読文字|まさに〜んとす（いまにも〜しようとする）|2回目は「んとす」
+未|再読文字|いまだ〜ず（まだ〜ない）|2回目は打消「ず」
+当|再読文字|まさに〜べし（当然〜すべきだ）|2回目は「べし」
+宜|再読文字|よろしく〜べし（〜するのがよい）|2回目は「べし」
+須|再読文字|すべからく〜べし（ぜひとも〜すべきだ）|2回目は「べし」
+猶|再読文字|なほ〜のごとし（ちょうど〜のようだ）|比喩の再読文字
+蓋|再読文字|けだし〜（思うに〜だろう）|推量の副詞（再読しないことも）
+不如（不若）|比較|〜にしかず（〜に及ばない／〜するに越したことはない）|「AはBにしかず」＝Bの方が上
+莫如（莫若）|最上級|〜にしくわなし（〜に及ぶものはない）|＝〜が一番だ
+寧 A 無（不）B|選択|むしろAとも、Bすることなかれ（BするくらいならむしろAしよう）|Aを選ぶ
+与其 A 寧 B|選択|そのAせんよりは、むしろBせよ（AするよりはむしろBせよ）|Bを選ぶ
+雖〜|仮定・逆接|〜といへども（たとえ〜であっても／〜けれども）|逆接の最重要語
+縦（仮令）〜|仮定|たとひ〜とも（たとえ〜であっても）|仮定の逆接
+即・則|順接|すなはち（そうするとすぐに）|「則」は条件の結果、「即」は直結
+苟|仮定|いやしくも（もしも少しでも〜ならば）|仮定条件を導く
+曾|重要漢字|かつて（以前）／すなはち（まったく〜ない）|打消を伴うと「まったく〜ない」
+卒|重要漢字|つひに（とうとう）／にはかに（急に）／しゅっす（死ぬ）|「にはかに」は「猝」の通仮
+故|重要漢字|ゆゑに（だから）／ことさらに（わざと）／もと（以前）|「ことさらに」が狙われる
+`;
+
+  function buildMathPreset() {
+    return MATH_RAW.map(r => ({
+      id: r[0], diff: r[1], unit: r[2], q: r[3], trigger: r[4], answer: r[5], exp: r[6],
+      img: "", status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0, mine: ""
+    }));
+  }
+
+  function buildEngPreset() {
+    return ENG_RAW_STR.trim().split("\n").filter(Boolean).map((line, i) => {
+      const [word, pos, mean, para, sign] = line.split("|");
+      return {
+        id: "e" + (i + 1), diff: "B", pos: (pos || "形").trim(), word: word.trim(), mean: mean.trim(),
+        para: (para || "").trim(), sign: (sign || "=").trim(),
+        status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0
+      };
+    });
+  }
+
+  function buildClassicPreset(rawStr, prefix) {
+    return rawStr.trim().split("\n").filter(Boolean).map((line, i) => {
+      const [prompt, cat, mean, note] = line.split("|");
+      return {
+        id: prefix + (i + 1), diff: "B", pos: cat.trim(), word: prompt.trim(), mean: mean.trim(),
+        para: (note || "").trim(), sign: "=",
+        status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0
+      };
+    });
+  }
+
+  /* ==========================================================================
+     5. STATE & STORAGE (SAFE GUARDED)
+     ========================================================================== */
+  const STORAGE_KEY = "waseda_shogaku_allinone_v3";
+  let state = {
+    night: false,
+    targets: { eng: 65, jpn: 75, math: 40 },
+    gas: { url: "", token: "waseda2026" },
+    official: [],
+    math: [],
+    eng: [],
+    kobun: [],
+    kanbun: [],
+    shoRecords: [],
+    otherRecords: [],
+    plan: {
+      date: "",
+      minimalMode: false,
+      extraNote: "",
+      chips: ["1対1", "英文熟考", "ポレポレ", "単熟語EX", "駿台テキスト", "古文漢文"],
+      items: []
+    },
+    todayStats: { date: "", math: 0, eng: 0, kobun: 0, kanbun: 0 },
+    reading: { todayDate: "", today: 0, total: 0, streak: 0, lastDate: "" },
+    signHighScore: 0,
+    manualKanpe: []
+  };
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function addDaysStr(days) {
+    const d = new Date(Date.now() + days * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function todayTs() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function addDaysTs(days) { return todayTs() + days * 86400000; }
+
+  function defaultPlanItems() {
+    return [
+      { id: "pl1", start: "17:00", end: "18:00", title: "早大商 英語過去問（75分圧縮の復習）", status: "todo", memo: "", isTask: false },
+      { id: "pl2", start: "18:15", end: "19:15", title: "数学 1対1＆ランダム演習 5問", status: "todo", memo: "", isTask: false },
+      { id: "pl3", start: "20:00", end: "20:45", title: "古文・漢文 識別＆句法スピード演習", status: "todo", memo: "", isTask: false },
+      { id: "pl4", start: "", end: "", title: "英語難単語 30語フラッシュ確認", status: "todo", memo: "", isTask: true }
+    ];
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") state = Object.assign(state, p);
+      }
+    } catch (e) { console.warn("Storage reset fallback:", e); }
+
+    if (!state.gas || typeof state.gas !== "object") state.gas = { url: "", token: "waseda2026" };
+    if (!state.targets || typeof state.targets !== "object") state.targets = { eng: 65, jpn: 75, math: 40 };
+    if (!Array.isArray(state.official) || state.official.length === 0) state.official = JSON.parse(JSON.stringify(DEFAULT_OFFICIAL));
+    if (!Array.isArray(state.math) || state.math.length === 0) state.math = buildMathPreset();
+    if (!Array.isArray(state.eng) || state.eng.length === 0) state.eng = buildEngPreset();
+    if (!Array.isArray(state.kobun) || state.kobun.length === 0) state.kobun = buildClassicPreset(KOBUN_RAW_STR, "ko");
+    if (!Array.isArray(state.kanbun) || state.kanbun.length === 0) state.kanbun = buildClassicPreset(KANBUN_RAW_STR, "ka");
+
+    if (!state.plan || !Array.isArray(state.plan.items) || state.plan.items.length === 0) {
+      state.plan = {
+        date: todayStr(), minimalMode: false, extraNote: "",
+        chips: ["1対1", "英文熟考", "ポレポレ", "単熟語EX", "駿台テキスト", "古文漢文"],
+        items: defaultPlanItems()
+      };
+    }
+    if (!Array.isArray(state.plan.chips)) state.plan.chips = ["1対1", "英文熟考", "ポレポレ", "単熟語EX", "駿台テキスト", "古文漢文"];
+    if (!state.todayStats || state.todayStats.date !== todayStr()) {
+      state.todayStats = { date: todayStr(), math: 0, eng: 0, kobun: 0, kanbun: 0 };
+    }
+    if (!state.reading) state.reading = { todayDate: todayStr(), today: 0, total: 0, streak: 0, lastDate: "" };
+    if (state.reading.todayDate !== todayStr()) { state.reading.todayDate = todayStr(); state.reading.today = 0; }
+    if (!Array.isArray(state.manualKanpe)) state.manualKanpe = [];
+    if (!Array.isArray(state.shoRecords)) state.shoRecords = [];
+    if (!Array.isArray(state.otherRecords)) state.otherRecords = [];
+
+    document.body.classList.toggle("night", !!state.night);
+    document.getElementById("nightToggleBtn").textContent = state.night ? "☀️" : "🌙";
+    saveState();
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast("保存容量上限に近づいています。JSONバックアップ推奨"); }
+    updateHeaderStat();
+  }
+
+  function updateHeaderStat() {
+    const t = state.todayStats;
+    const sum = (t.math || 0) + (t.eng || 0) + (t.kobun || 0) + (t.kanbun || 0);
+    const el = document.getElementById("headerStat");
+    if (el) el.textContent = `今日 ${sum}問`;
+  }
+
+  /* ==========================================================================
+     6. COMMON UI UTILS
+     ========================================================================== */
+  function esc(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\n/g, "<br>");
+  }
+
+  function renderMathSafe(el) {
+    if (!el) return;
+    try {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(el, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+
+  function copyText(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg || "コピーしました！");
+    } catch (e) {
+      showToast("コピーに失敗しました");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function openModal(title, bodyHtml, buttons) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = bodyHtml;
+    const act = document.getElementById("modalActions");
+    act.innerHTML = "";
+    buttons.forEach(b => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn " + (b.cls || "");
+      btn.textContent = b.text;
+      btn.addEventListener("click", () => {
+        if (typeof b.onClick === "function") b.onClick();
+        if (!b.keepOpen) closeModal();
+      });
+      act.appendChild(btn);
+    });
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+  function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    const p = document.getElementById("tab-" + tab);
+    const n = document.getElementById("nav-" + tab);
+    if (p) p.classList.add("active");
+    if (n) n.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (tab === "plan") renderPlanTab();
+    if (tab === "practice") renderPracticeSetup();
+    if (tab === "past") renderPastTab();
+    if (tab === "manage") renderManageTab();
+  }
+
+  /* ==========================================================================
+     7. TAB 1: PLAN (SCHEDULE, GAS SYNC, RECOVERY, GEMINI REPORT)
+     ========================================================================== */
+  function parseMin(hhmm) {
+    if (!hhmm || !hhmm.includes(":")) return null;
+    const [h, m] = hhmm.split(":").map(Number);
+    return isNaN(h) || isNaN(m) ? null : h * 60 + m;
+  }
+
+  function detectSubjectWarp(title) {
+    if (/過去問/.test(title)) return { tab: "past", subj: "", label: "▶ 過去問へ" };
+    if (/数学|1対1|一対一/.test(title)) return { tab: "practice", subj: "math", label: "▶ 数学演習" };
+    if (/英語|単語|熟考|ポレポレ|EX/.test(title)) return { tab: "practice", subj: "eng", label: "▶ 英語演習" };
+    if (/古文/.test(title)) return { tab: "practice", subj: "kobun", label: "▶ 古文演習" };
+    if (/漢文/.test(title)) return { tab: "practice", subj: "kanbun", label: "▶ 漢文演習" };
+    return null;
+  }
+
+  function renderPlanTab() {
+    document.getElementById("minimalModeToggle").checked = !!state.plan.minimalMode;
+    document.getElementById("minimalModePanel").classList.toggle("hidden", !state.plan.minimalMode);
+    document.getElementById("planExtraNote").value = state.plan.extraNote || "";
+
+    document.getElementById("materialChipsRow").innerHTML = state.plan.chips.map(c =>
+      `<button type="button" class="chip" data-action="insert-chip" data-val="${esc(c)}">+ ${esc(c)}</button>`
+    ).join("");
+
+    const t = state.todayStats;
+    document.getElementById("todayAppStatsText").textContent =
+      `数学 ${t.math}問 / 英語難語 ${t.eng}語 / 古文 ${t.kobun}問 / 漢文 ${t.kanbun}問`;
+
+    const listEl = document.getElementById("planListContainer");
+    const items = state.plan.items || [];
+    if (state.plan.minimalMode) {
+      const doneCnt = items.filter(x => x.status === "done").length;
+      listEl.innerHTML = `<div class="muted" style="text-align:center;padding:8px;">15分モードON中（未完了タスクを折りたたみ中／完了済み ${doneCnt}件）</div>`;
+      return;
+    }
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div class="muted" style="text-align:center;padding:12px;">今日の予定・タスクはありません。「📋 貼付取込」か「🔄 GAS同期」で追加できます。</div>`;
+      return;
+    }
+
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    listEl.innerHTML = items.map(it => {
+      const sMin = parseMin(it.start), eMin = parseMin(it.end);
+      const isNow = sMin !== null && eMin !== null && nowMin >= sMin && nowMin < eMin && it.status !== "done";
+      let progHtml = "";
+      if (isNow && eMin > sMin) {
+        const pct = Math.min(100, Math.max(0, Math.round(((nowMin - sMin) / (eMin - sMin)) * 100)));
+        const rem = eMin - nowMin;
+        progHtml = `<div class="mt-8"><div class="flex-between" style="font-size:11px;font-weight:800;color:var(--waseda);"><span>🔥 いま進行中！</span><span>残り ${rem}分</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--waseda);"></div></div></div>`;
+      }
+      const warp = detectSubjectWarp(it.title);
+      const stBadge = it.status === "done" ? `<span class="badge badge-ok">✅ 完了</span>`
+        : it.status === "partial" ? `<span class="badge badge-hall">△ 途中</span>`
+        : it.status === "tomorrow" ? `<span class="badge badge-A">➡️ 明日へ</span>`
+        : it.status === "reserve" ? `<span class="badge badge-tag">📦 予備日</span>` : "";
+      const timeLabel = it.start ? (it.end ? `${it.start}〜${it.end}` : it.start) : "タスク";
+
+      return `<div class="sched-item ${isNow ? "now-active" : ""} ${it.status === "done" ? "done" : ""}">
+        <div class="flex-between">
+          <span class="sched-time">${esc(timeLabel)}</span>
+          <div class="flex-gap">
+            ${stBadge}
+            ${warp ? `<button type="button" class="btn btn-xs btn-blue-soft" data-action="warp-plan" data-tab="${warp.tab}" data-subj="${warp.subj}">${warp.label}</button>` : ""}
+          </div>
+        </div>
+        <div style="font-weight:800;font-size:14px;margin-top:4px;${it.status === "done" ? "text-decoration:line-through;" : ""}">${esc(it.title)}</div>
+        ${it.memo ? `<div class="muted" style="margin-top:3px;">📝 ${esc(it.memo)}</div>` : ""}
+        ${progHtml}
+        <div class="flex-gap mt-8">
+          <button type="button" class="btn btn-xs ${it.status === "done" ? "btn-emerald" : "btn-emerald-soft"}" data-action="plan-st" data-id="${it.id}" data-st="done">✅ 完了</button>
+          <button type="button" class="btn btn-xs btn-amber-soft" data-action="plan-partial" data-id="${it.id}">△ 途中</button>
+          <button type="button" class="btn btn-xs btn-blue-soft" data-action="plan-st" data-id="${it.id}" data-st="tomorrow">➡️ 明日へ</button>
+          <button type="button" class="btn btn-xs" data-action="plan-st" data-id="${it.id}" data-st="reserve">📦 予備日</button>
+          <button type="button" class="btn btn-xs btn-red-soft" data-action="plan-del" data-id="${it.id}" style="margin-left:auto;">✕</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  async function syncGAS(silent = false) {
+    if (!state.gas.url) {
+      if (!silent) showToast("⚙️ 管理タブの「分析・設定」でGAS URLを登録してください");
+      return;
+    }
+    if (!silent) showToast("🔄 Googleカレンダー＆タスクと同期中...");
+    try {
+      const sep = state.gas.url.includes("?") ? "&" : "?";
+      const url = `${state.gas.url}${sep}key=${encodeURIComponent(state.gas.token || "")}&date=${encodeURIComponent(todayStr())}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && data.ok) {
+        const merged = [];
+        if (Array.isArray(data.events)) {
+          data.events.forEach((ev, i) => {
+            merged.push({
+              id: ev.id || ("ev_" + i + "_" + Date.now()),
+              start: ev.allDay ? "終日" : (ev.start || ""),
+              end: ev.allDay ? "" : (ev.end || ""),
+              title: ev.title || "(無題の予定)",
+              status: "todo",
+              memo: ev.notes || "",
+              isTask: false
+            });
+          });
+        }
+        if (Array.isArray(data.tasks)) {
+          data.tasks.forEach((tk, i) => {
+            merged.push({
+              id: tk.id || ("tk_" + i + "_" + Date.now()),
+              taskId: tk.id || "",
+              taskListId: tk.taskListId || "",
+              start: "", end: "",
+              title: tk.title || "(無題のタスク)",
+              status: tk.completed ? "done" : "todo",
+              memo: tk.notes || "",
+              isTask: true
+            });
+          });
+        }
+        state.plan.items = merged;
+        saveState();
+        renderPlanTab();
+        if (!silent) showToast(`✅ ${merged.length}件の予定・タスクを同期しました！`);
+      } else {
+        if (!silent) showToast("GASの合言葉キーまたは設定を確認してください");
+      }
+    } catch (e) {
+      if (!silent) showToast("同期失敗：URL・公開設定(全員)・トークンを確認してください");
+    }
+  }
+
+  async function postGAS(payload) {
+    if (!state.gas.url || !payload.taskId) return;
+    try {
+      await fetch(state.gas.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ key: state.gas.token || "", ...payload })
+      });
+    } catch (e) { console.warn("GAS POST error:", e); }
+  }
+
+  function openPastePlanModal() {
+    openModal("📋 Gemini時間割 1発コピペ取込", `
+      <p class="muted">「17:00-18:00 英語過去問」のように1行1予定で貼り付けると自動パースします（時間なしの行はタスクになります）。</p>
+      <textarea id="pastePlanText" style="min-height:140px;" placeholder="17:00-18:00 早大商 英語過去問&#10;18:15-19:15 数学 1対1&#10;古文単語30語"></textarea>
+    `, [
+      { text: "キャンセル" },
+      { text: "取り込む", cls: "btn-waseda", onClick: () => {
+        const raw = document.getElementById("pastePlanText").value.trim();
+        if (!raw) return;
+        const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+        const parsed = lines.map((line, i) => {
+          const m = line.match(/^(\d{1,2}:\d{2})\s*[-〜~–]\s*(\d{1,2}:\d{2})\s*(.+)$/);
+          if (m) return { id: "p_" + Date.now() + "_" + i, start: m[1], end: m[2], title: m[3].trim(), status: "todo", memo: "", isTask: false };
+          return { id: "p_" + Date.now() + "_" + i, start: "", end: "", title: line.replace(/^[-・*✅⬜]\s*/, ""), status: "todo", memo: "", isTask: true };
+        });
+        state.plan.items = parsed;
+        saveState();
+        renderPlanTab();
+        showToast(`${parsed.length}件の予定を取り込みました！`);
+      }}
+    ]);
+  }
+
+  function copyGeminiReport() {
+    const items = state.plan.items || [];
+    const done = items.filter(x => x.status === "done").map(x => `・${x.title}`).join("\n") || "なし";
+    const part = items.filter(x => x.status === "partial").map(x => `・${x.title}（${x.memo || "途中まで"}）`).join("\n") || "なし";
+    const left = items.filter(x => ["todo", "tomorrow", "reserve"].includes(x.status))
+      .map(x => `・${x.title} [${x.status === "tomorrow" ? "明日へ繰越" : x.status === "reserve" ? "予備日へ" : "未完了"}]`).join("\n") || "なし";
+    const extra = (state.plan.extraNote || "").trim() || "特になし";
+    const t = state.todayStats;
+    const text = `【${todayStr()} 勉強レポート（予定組み直し用）】
+✅ 完了：
+${done}
+
+△ 途中まで：
+${part}
+
+❌ 未完了・繰越：
+${left}
+
+💡 予定外でやったこと・備考：
+${extra}
+
+📱 アプリ内演習実績：
+数学 ${t.math}問 / 英語難単語 ${t.eng}語 / 古文 ${t.kobun}問 / 漢文 ${t.kanbun}問 / 2題連続音読 ${state.reading.today}セット
+
+→ この実績を踏まえて、明日以降の予定を組み直してGoogleカレンダーとタスクを更新してほしい！`;
+    copyText(text, "📋 Gemini用レポートをコピーしました！");
+  }
+
+  /* ==========================================================================
+     8. TAB 2: PRACTICE ENGINE
+     ========================================================================== */
+  let curSubj = "math";
+  let curMode = "due";
+  let curSetCount = 5;
+  let curQStyle = "4choice";
+  let drill = { queue: [], idx: 0, results: [], sec: 0, timer: null, qTimer: null, combo: 0, locked: false };
+
+  function getSubjArr(subj) {
+    if (subj === "math") return state.math;
+    if (subj === "eng") return state.eng;
+    if (subj === "kobun") return state.kobun;
+    if (subj === "kanbun") return state.kanbun;
+    return [
+      ...state.math.filter(x => x.ngCount >= 2).map(x => ({ ...x, _subj: "math" })),
+      ...state.eng.filter(x => x.ngCount >= 2).map(x => ({ ...x, _subj: "eng" })),
+      ...state.kobun.filter(x => x.ngCount >= 2).map(x => ({ ...x, _subj: "kobun" })),
+      ...state.kanbun.filter(x => x.ngCount >= 2).map(x => ({ ...x, _subj: "kanbun" }))
+    ];
+  }
+
+  function getFilteredPool(subj, mode) {
+    const arr = getSubjArr(subj);
+    if (subj === "boss") return arr;
+    if (mode === "hall") return arr.filter(x => x.hall);
+    const active = arr.filter(x => !x.hall);
+    const now = todayTs();
+    if (mode === "due") return active.filter(x => x.status === "unseen" || x.nextDue <= now);
+    if (mode === "weak") return active.filter(x => x.status === "ng" || x.status === "mid");
+    if (mode === "hard") return active.filter(x => x.diff === "B");
+    if (mode === "std") return active.filter(x => x.diff === "A");
+    return active;
+  }
+
+  function renderPracticeSetup() {
+    document.querySelectorAll("#subjChipRow .chip").forEach(c => c.classList.toggle("active", c.dataset.subj === curSubj));
+    const isEng = curSubj === "eng", isMath = curSubj === "math", isBoss = curSubj === "boss";
+
+    document.getElementById("engSubToolWrap").classList.toggle("hidden", !isEng);
+    if (!isEng) {
+      document.getElementById("engToolsPanel").classList.add("hidden");
+      document.getElementById("drillConfigCard").classList.remove("hidden");
+    }
+
+    const titles = {
+      math: "📐 数学ランダム演習（完全ブラインド）",
+      eng: "🇬🇧 英語 難単語オンリー特訓",
+      kobun: "📜 古文 識別・敬語・多義語",
+      kanbun: "🀄 漢文 重要句法・漢字",
+      boss: "🔥 弱点ボス戦（×2回以上の墓場）"
+    };
+    document.getElementById("drillSetupTitle").textContent = titles[curSubj];
+    document.getElementById("quizStyleWrap").classList.toggle("hidden", isMath || isBoss);
+    document.getElementById("styleSignBtn").classList.toggle("hidden", !isEng);
+    if (!isEng && curQStyle === "sign") curQStyle = "4choice";
+    document.querySelectorAll("#quizStyleSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.style === curQStyle));
+
+    document.getElementById("modeSelectorWrap").classList.toggle("hidden", isBoss);
+    document.getElementById("modeCardHard").classList.toggle("hidden", !isMath);
+    document.getElementById("modeCardStd").classList.toggle("hidden", !isMath);
+    document.getElementById("mathQuickOpt").classList.toggle("hidden", !isMath);
+
+    if (isBoss) {
+      document.getElementById("drillPoolHint").textContent = `現在のボス ${getSubjArr("boss").length}体`;
+    } else {
+      document.getElementById("mc-due").textContent = getFilteredPool(curSubj, "due").length;
+      document.getElementById("mc-weak").textContent = getFilteredPool(curSubj, "weak").length;
+      document.getElementById("mc-hard").textContent = getFilteredPool(curSubj, "hard").length;
+      document.getElementById("mc-std").textContent = getFilteredPool(curSubj, "std").length;
+      document.getElementById("mc-all").textContent = getFilteredPool(curSubj, "all").length;
+      document.getElementById("mc-hall").textContent = getFilteredPool(curSubj, "hall").length;
+      document.getElementById("drillPoolHint").textContent = `全${getSubjArr(curSubj).length}問`;
+    }
+
+    document.getElementById("readToday").textContent = state.reading.today;
+    document.getElementById("readTotal").textContent = state.reading.total;
+    document.getElementById("readStreak").textContent = state.reading.streak + "日";
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function clearDrillTimers() {
+    if (drill.timer) { clearInterval(drill.timer); drill.timer = null; }
+    if (drill.qTimer) { clearInterval(drill.qTimer); drill.qTimer = null; }
+  }
+
+  function startDrill() {
+    let pool = getFilteredPool(curSubj, curMode);
+    if (pool.length === 0) {
+      if (curSubj === "boss") { showToast("🎉 現在ボス(×2回以上)は0体です！素晴らしい！"); return; }
+      pool = getFilteredPool(curSubj, "all");
+      if (pool.length === 0) { showToast("対象問題がありません"); return; }
+      showToast("該当0件のため全問からシャッフル出題します");
+    }
+    drill.queue = shuffle(pool).slice(0, Math.min(curSetCount, pool.length));
+    drill.idx = 0;
+    drill.results = [];
+    drill.combo = 0;
+
+    document.getElementById("prac-setup").classList.add("hidden");
+    document.getElementById("prac-result").classList.add("hidden");
+    document.getElementById("prac-active").classList.remove("hidden");
+    renderDrillItem();
+  }
+
+  function renderDrillItem() {
+    clearDrillTimers();
+    drill.locked = false;
+    const item = drill.queue[drill.idx];
+    const subj = curSubj === "boss" ? item._subj : curSubj;
+    document.getElementById("actProgress").textContent = `${drill.idx + 1} / ${drill.queue.length}`;
+
+    const stEl = document.getElementById("actStreak");
+    if (item.okStreak > 0) { stEl.classList.remove("hidden"); stEl.textContent = `連続◎ ${item.okStreak}/3`; }
+    else stEl.classList.add("hidden");
+
+    const pill = document.getElementById("actTimerPill");
+    const wLbl = document.getElementById("actWithdrawLabel");
+    pill.className = "timer-pill";
+    wLbl.classList.add("hidden");
+    drill.sec = 0;
+    document.getElementById("actTimerText").textContent = "00:00";
+
+    if (subj === "math") {
+      document.getElementById("actMathCard").classList.remove("hidden");
+      document.getElementById("actQuizCard").classList.add("hidden");
+      pill.classList.remove("hidden");
+
+      const qEl = document.getElementById("actMathQ");
+      qEl.innerHTML = esc(item.q);
+      renderMathSafe(qEl);
+
+      const img = document.getElementById("actMathImg");
+      if (item.img) { img.src = item.img; img.classList.remove("hidden"); } else img.classList.add("hidden");
+
+      const isQuick = document.getElementById("optMathQuick").checked;
+      ["boxMathTrig", "boxMathAns", "boxMathExp", "mathMineWrap"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("btnRevTrig").classList.remove("hidden");
+      document.getElementById("btnRevAns").classList.toggle("hidden", isQuick);
+      document.getElementById("btnRevExp").classList.toggle("hidden", isQuick);
+
+      document.getElementById("txtMathTrig").innerHTML = esc(item.trigger); renderMathSafe(document.getElementById("txtMathTrig"));
+      document.getElementById("txtMathAns").innerHTML = esc(item.answer); renderMathSafe(document.getElementById("txtMathAns"));
+      document.getElementById("txtMathExp").innerHTML = esc(item.exp); renderMathSafe(document.getElementById("txtMathExp"));
+      document.getElementById("txtMathUnit").textContent = "単元: " + item.unit;
+
+      const me = document.getElementById("mathMineExist");
+      document.getElementById("mathMineInput").value = "";
+      if (item.mine) { me.classList.remove("hidden"); me.textContent = "💣 過去の地雷メモ: " + item.mine; } else me.classList.add("hidden");
+
+      drill.timer = setInterval(() => {
+        drill.sec++;
+        const m = String(Math.floor(drill.sec / 60)).padStart(2, "0");
+        const s = String(drill.sec % 60).padStart(2, "0");
+        document.getElementById("actTimerText").textContent = `${m}:${s}`;
+        if (drill.sec >= 300) {
+          pill.className = "timer-pill warn-5m";
+          wLbl.classList.remove("hidden");
+          wLbl.textContent = "🚨 撤退検討！(5分)";
+        } else if (drill.sec >= 180) {
+          pill.className = "timer-pill warn-3m";
+          wLbl.classList.remove("hidden");
+          wLbl.textContent = "⚠️ 方針タイム(3分)";
+        } else if (drill.sec >= 30) {
+          pill.className = "timer-pill warn-30s";
+          wLbl.classList.remove("hidden");
+          wLbl.textContent = "30秒経過";
+        }
+      }, 1000);
+    } else {
+      document.getElementById("actMathCard").classList.add("hidden");
+      document.getElementById("actQuizCard").classList.remove("hidden");
+      pill.classList.add("hidden");
+
+      const style = curSubj === "boss" ? "flash" : curQStyle;
+      document.getElementById("actQuizMeta").textContent = `${subj === "eng" ? "英語" : subj === "kobun" ? "古文" : "漢文"}・${item.pos}`;
+      document.getElementById("actQuizPrompt").textContent = item.word;
+      document.getElementById("actQuizSub").textContent = style === "sign" ? "プラス(+) / 中立(=) / マイナス(-) を瞬時に仕分け！" : "";
+
+      document.getElementById("actChoicesWrap").classList.add("hidden");
+      document.getElementById("actFlashWrap").classList.add("hidden");
+      document.getElementById("actSignWrap").classList.add("hidden");
+      document.getElementById("quizFeedbackBox").classList.add("hidden");
+      document.getElementById("btnQuizNext").classList.add("hidden");
+      document.getElementById("quizTimerBarWrap").classList.add("hidden");
+      document.getElementById("actComboBadge").classList.toggle("hidden", style !== "sign");
+      document.getElementById("actComboBadge").textContent = `🔥 ${drill.combo}コンボ (最高${state.signHighScore})`;
+
+      if (style === "4choice") {
+        const wrap = document.getElementById("actChoicesWrap");
+        wrap.classList.remove("hidden");
+        const allSubj = getSubjArr(subj);
+        let dummies = allSubj.filter(x => x.id !== item.id && x.pos === item.pos);
+        if (dummies.length < 3) dummies = allSubj.filter(x => x.id !== item.id);
+        const opts = shuffle([item, ...shuffle(dummies).slice(0, 3)]);
+        wrap.innerHTML = opts.map(o =>
+          `<button type="button" class="choice-btn" data-action="choice-ans" data-correct="${o.id === item.id ? "1" : "0"}">${esc(o.mean)}</button>`
+        ).join("");
+
+        const limitSec = Number(document.getElementById("choiceSecSel").value) || 5;
+        const barW = document.getElementById("quizTimerBarWrap");
+        const bar = document.getElementById("quizTimerBar");
+        barW.classList.remove("hidden");
+        bar.style.width = "100%";
+        let remain = limitSec * 10;
+        const total = remain;
+        drill.qTimer = setInterval(() => {
+          remain--;
+          bar.style.width = Math.max(0, (remain / total) * 100) + "%";
+          if (remain <= 0) {
+            clearDrillTimers();
+            if (!drill.locked) finishQuizAuto(false, "mid", `⏱️ ${limitSec}秒タイムアウト！（△として記録）`);
+          }
+        }, 100);
+      } else if (style === "flash") {
+        document.getElementById("actFlashWrap").classList.remove("hidden");
+        document.getElementById("btnFlashReveal").classList.remove("hidden");
+        document.getElementById("flashAnswerBox").classList.add("hidden");
+        document.getElementById("flashRateGrid").classList.add("hidden");
+        document.getElementById("flashAnswerBox").innerHTML =
+          `<div style="font-size:18px;font-weight:900;margin-bottom:4px;">${esc(item.mean)}</div>` +
+          (item.para ? `<div class="muted">言い換え/補足：${esc(item.para)}</div>` : "") +
+          (subj === "eng" ? `<div class="mt-8"><span class="badge badge-tag">ニュアンス: ${item.sign}</span></div>` : "");
+      } else if (style === "sign") {
+        document.getElementById("actSignWrap").classList.remove("hidden");
+      }
+    }
+  }
+
+  function finishQuizAuto(isCorrect, rate, msg) {
+    drill.locked = true;
+    clearDrillTimers();
+    const item = drill.queue[drill.idx];
+    const subj = curSubj === "boss" ? item._subj : curSubj;
+    applyRating(item, subj, rate);
+
+    const fb = document.getElementById("quizFeedbackBox");
+    fb.classList.remove("hidden");
+    fb.innerHTML = `<strong>${msg}</strong><div class="mt-8">正解：<strong>${esc(item.mean)}</strong>${item.para ? `（${esc(item.para)}）` : ""}</div>`;
+    document.getElementById("btnQuizNext").classList.remove("hidden");
+  }
+
+  function applyRating(item, subj, rate) {
+    const arr = state[subj];
+    const target = arr ? arr.find(x => x.id === item.id) : null;
+    if (target) {
+      target.attempts = (target.attempts || 0) + 1;
+      target.status = rate;
+      if (rate === "ng") { target.okStreak = 0; target.ngCount = (target.ngCount || 0) + 1; target.nextDue = addDaysTs(1); }
+      else if (rate === "mid") { target.okStreak = 0; target.nextDue = addDaysTs(3); }
+      else if (rate === "ok") {
+        target.okStreak = (target.okStreak || 0) + 1;
+        if (target.okStreak >= 3) { target.hall = true; showToast("👑 3回連続◎で殿堂入り！"); }
+        else target.nextDue = addDaysTs(target.okStreak === 1 ? 7 : 14);
+      }
+    }
+    if (state.todayStats.date !== todayStr()) state.todayStats = { date: todayStr(), math: 0, eng: 0, kobun: 0, kanbun: 0 };
+    if (state.todayStats[subj] !== undefined) state.todayStats[subj]++;
+    saveState();
+    drill.results.push({ label: item.word || item.q.slice(0, 32), rate });
+  }
+
+  function nextDrillItem() {
+    drill.idx++;
+    if (drill.idx >= drill.queue.length) {
+      clearDrillTimers();
+      document.getElementById("prac-active").classList.add("hidden");
+      document.getElementById("prac-result").classList.remove("hidden");
+      document.getElementById("resOk").textContent = drill.results.filter(r => r.rate === "ok").length;
+      document.getElementById("resMid").textContent = drill.results.filter(r => r.rate === "mid").length;
+      document.getElementById("resNg").textContent = drill.results.filter(r => r.rate === "ng").length;
+      document.getElementById("resExtraInfo").textContent = curQStyle === "sign" ? `最高コンボ記録：${state.signHighScore}連続` : `お疲れさま！忘却曲線スケジュールを更新しました。`;
+      const sym = { ok: "◎", mid: "△", ng: "×" };
+      const cls = { ok: "badge-ok", mid: "badge-hall", ng: "badge-red" };
+      document.getElementById("resDetailList").innerHTML = drill.results.map(r =>
+        `<div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;"><span>${esc(r.label)}</span><span class="badge ${cls[r.rate]}">${sym[r.rate]}</span></div>`
+      ).join("");
+    } else {
+      renderDrillItem();
+    }
+  }
+
+  // English Lap Timer
+  let lapState = { running: false, sec: 0, timer: null, idx: 0, logs: [] };
+  const LAP_TARGETS = { 75: [10, 16, 16, 16, 17], 90: [12, 19, 19, 20, 20] };
+
+  function updateLapUI() {
+    const mode = Number(document.getElementById("lapModeSel").value);
+    const tgts = LAP_TARGETS[mode] || LAP_TARGETS[75];
+    const curTgt = tgts[Math.min(lapState.idx, 4)];
+    document.getElementById("lapCurrentLabel").textContent = `大問${Math.min(lapState.idx + 1, 5)}（目標 ${curTgt}分）`;
+    const m = String(Math.floor(lapState.sec / 60)).padStart(2, "0");
+    const s = String(lapState.sec % 60).padStart(2, "0");
+    document.getElementById("lapTimerDisplay").textContent = `${m}:${s}`;
+    document.getElementById("lapStartBtn").textContent = lapState.running ? "⏸ 一時停止" : "▶ 開始";
+    if (lapState.logs.length > 0) {
+      document.getElementById("lapHistoryBox").innerHTML = lapState.logs.map(l =>
+        `<div class="flex-between" style="padding:4px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+          <span><strong>大問${l.num}</strong>（目標${l.tgt}分）</span>
+          <span>実測 ${l.actual} ｜ <strong style="color:${l.over > 0 ? "var(--red)" : "var(--emerald)"};">${l.over > 0 ? "+" + l.over + "分オーバー" : "余裕" + Math.abs(l.over) + "分"}</strong></span>
+        </div>`
+      ).join("");
+    } else {
+      document.getElementById("lapHistoryBox").textContent = "大問が終わるたびに「🏁 ラップ」を押すとオーバー分を記録します。";
+    }
+  }
+
+  /* ==========================================================================
+     9. TAB 3: PAST EXAM COCKPIT, SVG GRAPHS & WHAT-IF SIMULATOR
+     ========================================================================== */
+  let pastInMode = "frac";
+  let trendSortMode = "year";
+  let sliderCtx = null, sliderPct = 65;
+
+  function renderPastTab() {
+    renderPastPins();
+    populateShoYears();
+    onShoYearChange();
+    renderCompleteTable();
+    renderAllGraphs();
+    renderWhatIf();
+    renderOtherTab();
+  }
+
+  function renderPastPins() {
+    const pins = [];
+    state.shoRecords.forEach(r => { if (r.nextRule) pins.push({ lbl: `早大商 ${r.year}`, txt: r.nextRule }); });
+    state.otherRecords.forEach(r => { if (r.rule) pins.push({ lbl: `${r.fac} ${r.year}`, txt: r.rule }); });
+    const top3 = pins.slice(0, 3);
+    document.getElementById("pastPinsBox").innerHTML = top3.length === 0 ? "" :
+      `<div class="card" style="padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:var(--waseda);margin-bottom:5px;">📌 直近の「次への1ルール」</div>${top3.map(p => `<div class="pin-card"><strong>${esc(p.lbl)}：</strong>${esc(p.txt)}</div>`).join("")}</div>`;
+  }
+
+  function populateShoYears() {
+    const sel = document.getElementById("shoYearSel");
+    const cur = sel.value;
+    const sorted = state.official.slice().sort((a, b) => b.year - a.year);
+    sel.innerHTML = sorted.map(d => `<option value="${d.year}">${d.year}年度（${d.maxTotal}点満点）</option>`).join("");
+    if (cur && sorted.some(d => String(d.year) === cur)) sel.value = cur;
+  }
+
+  function onShoYearChange() {
+    const yr = Number(document.getElementById("shoYearSel").value);
+    const d = state.official.find(x => x.year === yr);
+    if (!d) return;
+    document.getElementById("shoSysSel").value = String(d.maxTotal);
+    const eAvg = d.maxTotal === 180 ? (d.engAvg80 * 0.75).toFixed(1) : d.engAvg80.toFixed(1);
+    document.getElementById("shoYearInfo").innerHTML = `公式基準：合格最低点 <strong>${d.minScore}点</strong> ／ 平均：英${eAvg}・国${d.jpnAvg.toFixed(1)}・数${d.mathAvg.toFixed(1)}${d.memo ? `<br>${esc(d.memo)}` : ""}`;
+    document.getElementById("jpnAvgTxt").textContent = `平均 ${d.jpnAvg.toFixed(1)}点`;
+    document.getElementById("mathAvgTxt").textContent = `平均 ${d.mathAvg.toFixed(1)}点`;
+    recalcShoLive();
+  }
+
+  function getSigma(avg, maxS, type) {
+    if (type === "eng") return maxS * 0.175;
+    if (type === "jpn") return maxS * 0.16;
+    return Math.max(9.5, avg * 0.75);
+  }
+
+  function calcStdSubj(raw, avg, maxS, type) {
+    const sig = getSigma(avg, maxS, type);
+    const clamp = v => Math.max(0, Math.min(maxS, v));
+    const sStd = clamp(maxS * 0.50 + ((raw - avg) / sig) * (maxS * 0.15));
+    const sStr = clamp(maxS * 0.50 + ((raw - avg) / sig) * (maxS * 0.125));
+    return { std: sStd, strict: sStr, low: Math.min(sStd, sStr), high: Math.max(sStd, sStr), mid: (sStd + sStr) / 2, diffAvg: raw - avg };
+  }
+
+  function calcReqRaw(sReq, avg, maxS, type, k) {
+    return avg + ((sReq - maxS * 0.50) / (maxS * k)) * getSigma(avg, maxS, type);
+  }
+
+  function readShoSubj(prefix, maxS) {
+    if (pastInMode === "frac") {
+      const n = parseFloat(document.getElementById(prefix + "Num").value);
+      const d = parseFloat(document.getElementById(prefix + "Den").value);
+      if (isNaN(n) || isNaN(d) || d <= 0) return { raw: null, pct: null };
+      const pct = Math.max(0, Math.min(100, (n / d) * 100));
+      return { raw: (pct / 100) * maxS, pct };
+    } else {
+      const p = parseFloat(document.getElementById(prefix + "Pct").value);
+      if (isNaN(p)) return { raw: null, pct: null };
+      const pct = Math.max(0, Math.min(100, p));
+      return { raw: (pct / 100) * maxS, pct };
+    }
+  }
+
+  function evaluateRecord(rec, addE = 0, addJ = 0, addM = 0) {
+    const d = state.official.find(x => x.year === rec.year);
+    if (!d) return null;
+    const sys = rec.maxTotal || d.maxTotal;
+    const engMax = sys === 180 ? 60 : 80;
+    const engAvg = sys === 180 ? d.engAvg80 * 0.75 : d.engAvg80;
+    const minScore = (sys === d.maxTotal) ? d.minScore : (sys === 180 ? d.minScore * 0.9 : d.minScore / 0.9);
+    if (rec.engPct === null || rec.jpnPct === null || rec.mathPct === null) return { incomplete: true, minScore };
+
+    const ePct = Math.min(100, Math.max(0, rec.engPct + addE));
+    const jPct = Math.min(100, Math.max(0, rec.jpnPct + addJ));
+    const mPct = Math.min(100, Math.max(0, rec.mathPct + addM));
+    const rE = calcStdSubj((ePct / 100) * engMax, engAvg, engMax, "eng");
+    const rJ = calcStdSubj((jPct / 100) * 60, d.jpnAvg, 60, "jpn");
+    const rM = calcStdSubj((mPct / 100) * 60, d.mathAvg, 60, "math");
+    const low = rE.low + rJ.low + rM.low, high = rE.high + rJ.high + rM.high, mid = rE.mid + rJ.mid + rM.mid;
+    return { incomplete: false, low, high, mid, minScore, diffMid: mid - minScore, diffLow: low - minScore, diffHigh: high - minScore, rE, rJ, rM };
+  }
+
+  function updateSliderOut() {
+    const el = document.getElementById("sliderOutBox");
+    if (!el || !sliderCtx) return;
+    const { s1, s2, minScore, eStd, eStr } = sliderCtx;
+    const r1 = calcStdSubj((sliderPct / 100) * s1.max, s1.avg, s1.max, s1.type);
+    const raw2A = calcReqRaw(minScore - eStd - r1.std, s2.avg, s2.max, s2.type, 0.15);
+    const raw2B = calcReqRaw(minScore - eStr - r1.strict, s2.avg, s2.max, s2.type, 0.125);
+    const lo = Math.max(0, Math.min(raw2A, raw2B)), hi = Math.max(0, Math.max(raw2A, raw2B));
+    const loP = (lo / s2.max) * 100, hiP = (hi / s2.max) * 100;
+    if (hi <= 0.5) el.innerHTML = `✨ ${s1.name} ${sliderPct}%なら、残り<strong>${s2.name}は0点でも合格突破！</strong>`;
+    else if (loP > 100) el.innerHTML = `⚠️ ${s1.name} ${sliderPct}%だと${s2.name}満点でも不足（${s1.name}を上げよう）`;
+    else el.innerHTML = `🎯 ${s1.name} ${sliderPct}%なら、残り<strong>【${s2.name}】は ${loP.toFixed(0)}〜${Math.min(100, hiP).toFixed(0)}%（${lo.toFixed(1)}〜${Math.min(s2.max, hi).toFixed(1)}点）</strong>で合格！`;
+  }
+
+  function recalcShoLive() {
+    const yr = Number(document.getElementById("shoYearSel").value);
+    const sys = Number(document.getElementById("shoSysSel").value);
+    const d = state.official.find(x => x.year === yr);
+    if (!d) return;
+    const engMax = sys === 180 ? 60 : 80;
+    const engAvg = sys === 180 ? d.engAvg80 * 0.75 : d.engAvg80;
+    document.getElementById("shoScaleBadge").textContent = sys === 180 ? "180点満点" : "200点満点";
+    document.getElementById("engMaxTxt").textContent = sys === 180 ? "(60点換算)" : "(80点満点)";
+
+    const eng = readShoSubj("eng", engMax), jpn = readShoSubj("jpn", 60), math = readShoSubj("math", 60);
+    const extraPct = parseFloat(document.getElementById("engExtraPct").value);
+    const subjs = [
+      { type: "eng", name: "英語", data: eng, max: engMax, avg: engAvg, tgt: state.targets.eng },
+      { type: "jpn", name: "国語", data: jpn, max: 60, avg: d.jpnAvg, tgt: state.targets.jpn },
+      { type: "math", name: "数学", data: math, max: 60, avg: d.mathAvg, tgt: state.targets.math }
+    ];
+    const ent = subjs.filter(s => s.data.raw !== null), mis = subjs.filter(s => s.data.raw === null);
+    const box = document.getElementById("shoVerdictBox");
+    if (ent.length === 0) {
+      box.innerHTML = `<div class="card muted" style="text-align:center;">1〜3教科入力すると、${yr}年度の残り必要%逆算・合否判定がリアルタイム表示されます。</div>`;
+      return;
+    }
+
+    const minScore = (sys === d.maxTotal) ? d.minScore : (sys === 180 ? d.minScore * 0.9 : d.minScore / 0.9);
+    let eStd = 0, eStr = 0;
+    const eRes = ent.map(s => { const r = calcStdSubj(s.data.raw, s.avg, s.max, s.type); eStd += r.std; eStr += r.strict; return { ...s, r }; });
+
+    if (ent.length === 2) {
+      const rem = mis[0];
+      const rA = calcReqRaw(minScore - eStd, rem.avg, rem.max, rem.type, 0.15);
+      const rB = calcReqRaw(minScore - eStr, rem.avg, rem.max, rem.type, 0.125);
+      const lo = Math.max(0, Math.min(rA, rB)), hi = Math.max(0, Math.max(rA, rB));
+      const loP = (lo / rem.max) * 100, hiP = (hi / rem.max) * 100;
+      const cls = hi <= 0.5 || hiP <= (rem.avg / rem.max) * 100 ? "verdict-pass" : loP <= rem.tgt ? "verdict-border" : "verdict-fail";
+      box.innerHTML = `<div class="verdict-banner ${cls}">
+        <div style="font-size:15.5px;font-weight:900;">🔥 残り【${rem.name}】であと ${loP.toFixed(0)}〜${Math.min(100, hiP).toFixed(0)}%（${lo.toFixed(1)}〜${Math.min(rem.max, hi).toFixed(1)}点）</div>
+        <div style="font-size:12.5px;margin-top:3px;">合格最低点 ${minScore.toFixed(1)}点に対する2教科時点の逆算レンジ</div>
+      </div>`;
+      return;
+    }
+
+    if (ent.length === 1) {
+      const s0 = eRes[0], [m1, m2] = mis;
+      const r1T = calcStdSubj((m1.tgt / 100) * m1.max, m1.avg, m1.max, m1.type);
+      const r2T = calcStdSubj((m2.tgt / 100) * m2.max, m2.avg, m2.max, m2.type);
+      const need = minScore - (eStd + eStr) / 2;
+      const p2m2 = Math.max(0, Math.min(m2.max, calcReqRaw(need - r1T.mid, m2.avg, m2.max, m2.type, 0.1375)));
+      const p3m1 = Math.max(0, Math.min(m1.max, calcReqRaw(need - r2T.mid, m1.avg, m1.max, m1.type, 0.1375)));
+      sliderCtx = { s1: m1, s2: m2, minScore, eStd, eStr };
+      sliderPct = m1.tgt;
+      box.innerHTML = `<div class="card">
+        <div style="font-weight:900;font-size:14.5px;color:var(--waseda);margin-bottom:6px;">🚀 【${s0.name} ${s0.data.pct.toFixed(1)}%】からの残り2教科クリアプラン</div>
+        <div style="font-size:12.5px;line-height:1.65;">
+          ・バランス型：両科目とも平均＋少し上でクリア圏<br>
+          ・${m1.name}目標(${m1.tgt}%)なら → ${m2.name}は <strong>${((p2m2 / m2.max) * 100).toFixed(0)}%</strong> でOK！<br>
+          ・${m2.name}目標(${m2.tgt}%)なら → ${m1.name}は <strong>${((p3m1 / m1.max) * 100).toFixed(0)}%</strong> でOK！
+        </div>
+        <div class="mt-8" style="border-top:1px solid var(--border);padding-top:8px;">
+          <div class="flex-between" style="font-size:12.5px;font-weight:800;"><span>🎚️ ワクワク試算（${m1.name}予想）</span><span class="badge badge-B" id="slVal">${sliderPct}%</span></div>
+          <input type="range" id="shoSlider" min="0" max="100" value="${sliderPct}" style="width:100%;accent-color:var(--waseda);">
+          <div id="sliderOutBox" style="margin-top:6px;padding:8px;border-radius:8px;background:var(--waseda-light);font-size:12.5px;font-weight:700;color:var(--waseda);"></div>
+        </div>
+      </div>`;
+      const sl = document.getElementById("shoSlider");
+      sl.addEventListener("input", () => { sliderPct = Number(sl.value); document.getElementById("slVal").textContent = sliderPct + "%"; updateSliderOut(); });
+      updateSliderOut();
+      return;
+    }
+
+    const low = eRes.reduce((a, b) => a + b.r.low, 0), high = eRes.reduce((a, b) => a + b.r.high, 0), mid = eRes.reduce((a, b) => a + b.r.mid, 0);
+    const dL = low - minScore, dH = high - minScore;
+    let cls = "verdict-border", head = `⚡ ボーダー圏内（推定 ${dL.toFixed(1)}〜+${dH.toFixed(1)}点）`;
+    if (dL >= 0) { cls = "verdict-pass"; head = `🎉 トータル合格ライン突破！（+${dL.toFixed(1)}〜+${dH.toFixed(1)}点）`; }
+    else if (dH < 0) { cls = "verdict-fail"; head = `🔥 合格まであと約 ${Math.abs(mid - minScore).toFixed(1)}点`; }
+
+    let cmt = "";
+    if (dL >= 0 || (dH >= 0 && mid >= minScore)) {
+      cmt = math.pct < state.targets.math - 10
+        ? `🎉 <strong>カバー勝ちでトータル合格！</strong> 数学が ${math.pct.toFixed(0)}% でも英語・国語の貯金で勝ち切れます。`
+        : `✨ 理想的なバランスで合格ライン突破！`;
+    } else {
+      const gap = Math.max(0.5, minScore - mid);
+      cmt = `🎯 逆転目安：<strong>英語あと+${Math.ceil(gap / 1.1)}問 or 国語あと+${Math.ceil(gap / 1.8)}問 or 数学あと+${Math.ceil(gap * 1.4)}点</strong>`;
+    }
+    if (!isNaN(extraPct) && extraPct > eng.pct + 5) cmt += `<br>⏱️ 英語2層分析：時間内${eng.pct.toFixed(0)}%→時間外${extraPct.toFixed(0)}%（時間配分で伸び代大！）`;
+
+    box.innerHTML = `<div class="verdict-banner ${cls}">
+      <div style="font-size:15.5px;font-weight:900;">${head}</div>
+      <div style="font-size:12.5px;margin-top:3px;">推定標準化 ${low.toFixed(1)}〜${high.toFixed(1)}点 ／ 最低点 ${minScore.toFixed(1)}点</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12.5px;margin-bottom:8px;">${cmt}</div>
+      ${eRes.map(s => {
+        const sgn = s.r.diffAvg >= 0 ? "+" : "";
+        return `<div class="flex-between" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);">
+          <span><strong>${s.name}</strong> ${s.data.pct.toFixed(1)}% (目標${s.tgt}%)</span>
+          <span>平均比 <strong>${sgn}${s.r.diffAvg.toFixed(1)}</strong> ｜ 標準化 ${s.r.low.toFixed(1)}〜${s.r.high.toFixed(1)}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  function renderCompleteTable() {
+    const tbody = document.getElementById("completeTableBody");
+    const sorted = state.official.slice().sort((a, b) => b.year - a.year);
+    tbody.innerHTML = sorted.map(d => {
+      const rec = state.shoRecords.find(r => r.year === d.year);
+      if (!rec) {
+        return `<tr class="clickable-row" data-action="load-year" data-year="${d.year}">
+          <td><strong>${d.year}</strong></td><td class="muted">-</td><td class="muted">-</td><td class="muted">-</td>
+          <td><span class="badge badge-tag">未実施</span></td>
+        </tr>`;
+      }
+      const ev = evaluateRecord(rec);
+      let st = `<span class="badge badge-A">途中</span>`;
+      if (ev && !ev.incomplete) {
+        st = ev.diffLow >= 0 ? `<span class="badge badge-ok">突破</span>` : ev.diffHigh >= 0 ? `<span class="badge badge-hall">ボーダー</span>` : `<span class="badge badge-red">不足</span>`;
+      }
+      return `<tr class="clickable-row" data-action="load-year" data-year="${d.year}">
+        <td><strong>${d.year}</strong></td>
+        <td>${rec.engPct !== null ? rec.engPct.toFixed(0) + "%" : "-"}</td>
+        <td>${rec.jpnPct !== null ? rec.jpnPct.toFixed(0) + "%" : "-"}</td>
+        <td>${rec.mathPct !== null ? rec.mathPct.toFixed(0) + "%" : "-"}</td>
+        <td>${st}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderAllGraphs() {
+    const fullRecs = state.shoRecords.map(r => ({ r, ev: evaluateRecord(r) })).filter(x => x.ev && !x.ev.incomplete);
+    const W = 540, H = 200, pad = { t: 22, r: 20, b: 28, l: 38 };
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+
+    const el0 = document.getElementById("svgTrend0");
+    if (fullRecs.length === 0) {
+      el0.innerHTML = `<div class="muted" style="text-align:center;padding:18px;">3教科すべて入力した年度が1件以上あるとトレンドグラフが表示されます。</div>`;
+      document.getElementById("svgCompare").innerHTML = `<div class="muted" style="text-align:center;padding:18px;">3教科すべて入力すると表示されます。</div>`;
+    } else {
+      const sorted = fullRecs.slice().sort((a, b) => trendSortMode === "year" ? a.r.year - b.r.year : a.r.date.localeCompare(b.r.date));
+      const vals = sorted.map(x => x.ev.diffMid);
+      const maxAbs = Math.max(15, ...vals.map(Math.abs));
+      const yMap = v => pad.t + ih / 2 - (v / maxAbs) * (ih / 2);
+      const xMap = i => sorted.length === 1 ? pad.l + iw / 2 : pad.l + (i / (sorted.length - 1)) * iw;
+
+      let regLine = "";
+      if (sorted.length >= 2) {
+        const n = sorted.length;
+        let sx = 0, sy = 0, sxy = 0, sxx = 0;
+        vals.forEach((y, x) => { sx += x; sy += y; sxy += x * y; sxx += x * x; });
+        const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1);
+        const intercept = (sy - slope * sx) / n;
+        const y1 = yMap(intercept), y2 = yMap(intercept + slope * (n - 1));
+        const col = slope >= 0 ? "#059669" : "#dc2626";
+        regLine = `<line x1="${xMap(0)}" y1="${y1}" x2="${xMap(n - 1)}" y2="${y2}" stroke="${col}" stroke-width="2" stroke-dasharray="5,4"/>`;
+      }
+
+      const pts = sorted.map((x, i) => {
+        const cx = xMap(i), cy = yMap(x.ev.diffMid), col = x.ev.diffMid >= 0 ? "#059669" : "#dc2626";
+        return `<circle cx="${cx}" cy="${cy}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy - 8}" font-size="10" font-weight="700" fill="${col}" text-anchor="middle">${x.ev.diffMid >= 0 ? "+" : ""}${x.ev.diffMid.toFixed(1)}</text>
+          <text x="${cx}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="middle">${String(x.r.year).slice(2)}年</text>`;
+      }).join("");
+
+      el0.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+        <rect x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih / 2}" fill="rgba(5,150,105,0.08)"/>
+        <rect x="${pad.l}" y="${pad.t + ih / 2}" width="${iw}" height="${ih / 2}" fill="rgba(220,38,38,0.07)"/>
+        <line x1="${pad.l}" y1="${pad.t + ih / 2}" x2="${W - pad.r}" y2="${pad.t + ih / 2}" stroke="#475569" stroke-width="1.5"/>
+        <text x="${pad.l - 4}" y="${pad.t + ih / 2 + 4}" font-size="10" fill="#475569" text-anchor="end">0.0</text>
+        <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${sorted.map((x, i) => `${xMap(i)},${yMap(x.ev.diffMid)}`).join(" ")}"/>
+        ${regLine}${pts}
+      </svg>`;
+
+      const maxS = Math.max(150, ...sorted.map(x => Math.max(x.ev.mid, x.ev.minScore) + 10));
+      const yS = v => pad.t + ih - (v / maxS) * ih;
+      const bw = Math.min(28, (iw / sorted.length) * 0.55);
+      document.getElementById("svgCompare").innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+        ${sorted.map((x, i) => {
+          const cx = xMap(i), yVal = yS(x.ev.mid), yMin = yS(x.ev.minScore);
+          const col = x.ev.mid >= x.ev.minScore ? "#059669" : "#dc2626";
+          return `<rect x="${cx - bw / 2}" y="${yVal}" width="${bw}" height="${pad.t + ih - yVal}" rx="4" fill="${col}" opacity="0.8"/>
+            <line x1="${cx - bw / 2 - 4}" y1="${yMin}" x2="${cx + bw / 2 + 4}" y2="${yMin}" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="${cx}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="middle">${String(x.r.year).slice(2)}年</text>`;
+        }).join("")}
+      </svg>`;
+    }
+
+    // 3. 科目別 正答率推移（途中入力の年度でも1教科以上あれば即プロット！）
+    const anyRecs = state.shoRecords.filter(r => r.engPct !== null || r.jpnPct !== null || r.mathPct !== null);
+    const elSubj = document.getElementById("svgSubjPct");
+    if (anyRecs.length === 0) {
+      elSubj.innerHTML = `<div class="muted" style="text-align:center;padding:18px;">1教科でも入力すると科目別の正答率グラフが表示されます。</div>`;
+      return;
+    }
+
+    const sortedAny = anyRecs.slice().sort((a, b) => trendSortMode === "year" ? a.year - b.year : a.date.localeCompare(b.date));
+    const xAny = i => sortedAny.length === 1 ? pad.l + iw / 2 : pad.l + (i / (sortedAny.length - 1)) * iw;
+    const yP = v => pad.t + ih - (Math.min(100, Math.max(0, v)) / 100) * ih;
+
+    const drawSeries = (key, col, labelOffset) => {
+      const pts = [];
+      sortedAny.forEach((r, i) => {
+        if (r[key] !== null && r[key] !== undefined) pts.push({ x: xAny(i), y: yP(r[key]), val: r[key] });
+      });
+      if (pts.length === 0) return "";
+      const poly = pts.length >= 2
+        ? `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts.map(p => `${p.x},${p.y}`).join(" ")}"/>`
+        : "";
+      const dots = pts.map(p =>
+        `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>` +
+        `<text x="${p.x}" y="${p.y + labelOffset}" font-size="10" font-weight="800" fill="${col}" text-anchor="middle">${Math.round(p.val)}%</text>`
+      ).join("");
+      return poly + dots;
+    };
+
+    elSubj.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <line x1="${pad.l}" y1="${yP(state.targets.eng)}" x2="${W - pad.r}" y2="${yP(state.targets.eng)}" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.5"/>
+      <line x1="${pad.l}" y1="${yP(state.targets.jpn)}" x2="${W - pad.r}" y2="${yP(state.targets.jpn)}" stroke="#ea580c" stroke-dasharray="3,3" opacity="0.5"/>
+      <line x1="${pad.l}" y1="${yP(state.targets.math)}" x2="${W - pad.r}" y2="${yP(state.targets.math)}" stroke="#059669" stroke-dasharray="3,3" opacity="0.5"/>
+      ${drawSeries("engPct", "#2563eb", -8)}
+      ${drawSeries("jpnPct", "#ea580c", 14)}
+      ${drawSeries("mathPct", "#059669", -8)}
+      ${sortedAny.map((r, i) => `<text x="${xAny(i)}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="middle">${String(r.year).slice(2)}年</text>`).join("")}
+      <text x="${pad.l + 4}" y="12" font-size="10" font-weight="700" fill="#2563eb">■英語(目標${state.targets.eng}%)</text>
+      <text x="${pad.l + 104}" y="12" font-size="10" font-weight="700" fill="#ea580c">■国語(目標${state.targets.jpn}%)</text>
+      <text x="${pad.l + 204}" y="12" font-size="10" font-weight="700" fill="#059669">■数学(目標${state.targets.math}%)</text>
+    </svg>`;
+  }
+
+  function renderWhatIf() {
+    const aM = Number(document.getElementById("wiMath").value);
+    const aE = Number(document.getElementById("wiEng").value);
+    const aJ = Number(document.getElementById("wiJpn").value);
+    document.getElementById("wiMathVal").textContent = (aM >= 0 ? "+" : "") + aM + "%";
+    document.getElementById("wiEngVal").textContent = (aE >= 0 ? "+" : "") + aE + "%";
+    document.getElementById("wiJpnVal").textContent = (aJ >= 0 ? "+" : "") + aJ + "%";
+
+    const full = state.shoRecords.filter(r => r.engPct !== null && r.jpnPct !== null && r.mathPct !== null);
+    const box = document.getElementById("whatIfVerdict");
+    if (full.length === 0) { box.textContent = "3教科入力済みの年度が1件以上あると勝率シミュレーションが動きます。"; return; }
+    const baseWin = full.filter(r => evaluateRecord(r).diffMid >= 0).length;
+    const simWin = full.filter(r => evaluateRecord(r, aE, aJ, aM).diffMid >= 0).length;
+    box.innerHTML = `現在 ${baseWin}勝${full.length - baseWin}敗 → もしも <span style="font-size:18px;">${simWin}勝${full.length - simWin}敗</span>（勝率 ${Math.round((simWin / full.length) * 100)}%）`;
+  }
+
+  function renderOtherTab() {
+    const list = state.otherRecords;
+    document.getElementById("otherLogList").innerHTML = list.length === 0 ? `<div class="muted">まだ併願校の記録がありません。</div>` :
+      list.map(r => `<div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+        <div><strong>${esc(r.fac)} ${esc(r.year)}</strong>（${esc(r.subj)}）<span class="badge badge-A">${r.pct}%</span>${r.rule ? `<div class="muted">📌 ${esc(r.rule)}</div>` : ""}</div>
+        <button type="button" class="btn btn-xs btn-red-soft" data-action="del-other" data-id="${r.id}">削除</button>
+      </div>`).join("");
+
+    const gBox = document.getElementById("svgOtherPct");
+    if (list.length === 0) { gBox.innerHTML = `<div class="muted" style="text-align:center;padding:12px;">記録が増えると正答率グラフが表示されます。</div>`; return; }
+    const rev = list.slice().reverse().slice(-10);
+    const W = 500, H = 130, p = 24;
+    const xM = i => rev.length === 1 ? W / 2 : p + (i / (rev.length - 1)) * (W - p * 2);
+    const yM = v => H - p - (Math.min(100, Math.max(0, v)) / 100) * (H - p * 2);
+    gBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${rev.map((r, i) => `${xM(i)},${yM(r.pct)}`).join(" ")}"/>
+      ${rev.map((r, i) => `<circle cx="${xM(i)}" cy="${yM(r.pct)}" r="4" fill="#2563eb"/><text x="${xM(i)}" y="${yM(r.pct) - 7}" font-size="10" text-anchor="middle" fill="#2563eb">${r.pct}%</text>`).join("")}
+    </svg>`;
+  }
+
+  /* ==========================================================================
+     10. TAB 4: MANAGE
+     ========================================================================== */
+  function renderManageTab() {
+    renderKanpe();
+    renderWeakUnits();
+    renderMasterTable();
+    renderLibList();
+    document.getElementById("cfgGasUrl").value = state.gas.url || "";
+    document.getElementById("cfgGasToken").value = state.gas.token || "waseda2026";
+    document.getElementById("cfgTgtEng").value = state.targets.eng;
+    document.getElementById("cfgTgtJpn").value = state.targets.jpn;
+    document.getElementById("cfgTgtMath").value = state.targets.math;
+  }
+
+  function renderKanpe() {
+    const pastRules = [
+      ...state.shoRecords.filter(r => r.nextRule).map(r => `<strong>早大商 ${r.year}：</strong>${esc(r.nextRule)}`),
+      ...state.otherRecords.filter(r => r.rule).map(r => `<strong>${esc(r.fac)} ${esc(r.year)}：</strong>${esc(r.rule)}`)
+    ];
+    const mines = state.math.filter(m => m.mine).map(m => `<strong>[${esc(m.unit)}]：</strong>${esc(m.mine)}`);
+    const manuals = state.manualKanpe.map((txt, i) => `<div class="flex-between pin-card"><span>🛡️ ${esc(txt)}</span><button type="button" class="btn btn-xs btn-red-soft" data-action="del-kanpe" data-idx="${i}">✕</button></div>`).join("");
+
+    document.getElementById("kanpeContent").innerHTML = `
+      ${manuals}
+      <div style="font-weight:800;font-size:13px;margin:10px 0 6px;color:var(--waseda);">📌 過去問「次への1ルール」</div>
+      ${pastRules.length ? pastRules.map(x => `<div class="pin-card">${x}</div>`).join("") : `<div class="muted">過去問タブでルールを登録するとここに自動集約されます。</div>`}
+      <div style="font-weight:800;font-size:13px;margin:12px 0 6px;color:var(--red);">💣 数学「1行地雷メモ」</div>
+      ${mines.length ? mines.map(x => `<div class="pin-card" style="border-left-color:var(--red);">${x}</div>`).join("") : `<div class="muted">数学演習の解答画面で地雷メモを保存するとここに集まります。</div>`}
+    `;
+  }
+
+  function renderWeakUnits() {
+    const map = {};
+    state.math.forEach(p => {
+      if (!map[p.unit]) map[p.unit] = { u: p.unit, tot: 0, weak: 0, hall: 0 };
+      map[p.unit].tot++;
+      if (p.hall) map[p.unit].hall++;
+      if (p.status === "ng" || p.status === "mid") map[p.unit].weak++;
+    });
+    const list = Object.values(map).sort((a, b) => (b.weak / b.tot) - (a.weak / a.tot));
+    document.getElementById("weakUnitRankBox").innerHTML = list.map(x => {
+      const r = Math.round((x.weak / x.tot) * 100);
+      return `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+        <div class="flex-between"><strong>${esc(x.u)}</strong><span>苦手 ${x.weak}/${x.tot} (${r}%) ｜ 👑${x.hall}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, r)}%;background:${r >= 35 ? "var(--red)" : "var(--blue)"};"></div></div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderMasterTable() {
+    document.getElementById("masterTblBody").innerHTML = state.official.slice().sort((a, b) => b.year - a.year).map(d =>
+      `<tr><td><strong>${d.year}</strong></td><td>${d.maxTotal}</td><td>${d.minScore}</td><td>${d.engAvg80}</td><td>${d.jpnAvg}</td><td>${d.mathAvg}</td>
+      <td><button type="button" class="btn btn-xs" data-action="edit-master" data-year="${d.year}">編集</button></td></tr>`
+    ).join("");
+  }
+
+  function renderLibList() {
+    const subj = document.getElementById("libSubjSel").value;
+    const kw = document.getElementById("libSearchIn").value.trim().toLowerCase();
+    const arr = state[subj] || [];
+    const fil = arr.filter(x => !kw || JSON.stringify(x).toLowerCase().includes(kw)).slice(0, 40);
+    document.getElementById("libListBox").innerHTML = fil.map(x => {
+      const title = x.word || (x.q ? x.q.slice(0, 42) + "..." : "");
+      return `<div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+        <span style="flex:1;">${x.hall ? "👑 " : ""}${esc(title)}</span>
+        <div class="flex-gap">
+          ${x.hall ? `<button type="button" class="btn btn-xs btn-amber-soft" data-action="unhall" data-subj="${subj}" data-id="${x.id}">復帰</button>` : ""}
+          <button type="button" class="btn btn-xs btn-red-soft" data-action="del-lib" data-subj="${subj}" data-id="${x.id}">削除</button>
+        </div>
+      </div>`;
+    }).join("") || `<div class="muted">該当なし</div>`;
+  }
+
+  /* ==========================================================================
+     11. GLOBAL EVENT DELEGATION
+     ========================================================================== */
+  let pendingMathImg = "";
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const a = btn.dataset.action;
+
+    if (a === "toggle-night") {
+      state.night = !state.night;
+      document.body.classList.toggle("night", state.night);
+      document.getElementById("nightToggleBtn").textContent = state.night ? "☀️" : "🌙";
+      saveState();
+    } else if (a === "switch-tab") {
+      switchTab(btn.dataset.tab);
+    } else if (a === "sync-gas") {
+      syncGAS();
+    } else if (a === "open-paste-plan") {
+      openPastePlanModal();
+    } else if (a === "add-plan-item") {
+      openModal("＋ 予定・タスク追加", `
+        <div class="grid-2 form-group">
+          <div><label class="form-label">開始(任意)</label><input type="text" id="npStart" placeholder="19:00"></div>
+          <div><label class="form-label">終了(任意)</label><input type="text" id="npEnd" placeholder="20:00"></div>
+        </div>
+        <div class="form-group"><label class="form-label">内容</label><input type="text" id="npTitle" placeholder="例：数学 確率5問"></div>
+      `, [
+        { text: "キャンセル" },
+        { text: "追加", cls: "btn-waseda", onClick: () => {
+          const t = document.getElementById("npTitle").value.trim();
+          if (!t) return;
+          state.plan.items.push({ id: "pl_" + Date.now(), start: document.getElementById("npStart").value.trim(), end: document.getElementById("npEnd").value.trim(), title: t, status: "todo", memo: "", isTask: !document.getElementById("npStart").value.trim() });
+          saveState(); renderPlanTab();
+        }}
+      ]);
+    } else if (a === "plan-st") {
+      const it = state.plan.items.find(x => x.id === btn.dataset.id);
+      if (it) {
+        it.status = it.status === btn.dataset.st ? "todo" : btn.dataset.st;
+        saveState(); renderPlanTab();
+        if (it.isTask && it.taskId) {
+          if (btn.dataset.st === "done") {
+            postGAS({ action: "toggleTask", taskListId: it.taskListId, taskId: it.taskId, completed: it.status === "done" });
+          } else if (btn.dataset.st === "tomorrow" && it.status === "tomorrow") {
+            postGAS({ action: "moveTask", taskListId: it.taskListId, taskId: it.taskId, dueDate: addDaysStr(1) });
+            showToast("➡️ Googleタスクの期限も明日に移動しました");
+          } else if (btn.dataset.st === "reserve" && it.status === "reserve") {
+            postGAS({ action: "moveTask", taskListId: it.taskListId, taskId: it.taskId, dueDate: addDaysStr(3) });
+            showToast("📦 Googleタスクの期限も予備日(3日後)に移動しました");
+          }
+        }
+      }
+    } else if (a === "plan-partial") {
+      const it = state.plan.items.find(x => x.id === btn.dataset.id);
+      if (!it) return;
+      openModal("△ 途中までメモ", `<input type="text" id="partMemoIn" value="${esc(it.memo || "")}" placeholder="例：大問2まで完了">`, [
+        { text: "キャンセル" },
+        { text: "保存", cls: "btn-waseda", onClick: () => { it.status = "partial"; it.memo = document.getElementById("partMemoIn").value.trim(); saveState(); renderPlanTab(); } }
+      ]);
+    } else if (a === "plan-del") {
+      state.plan.items = state.plan.items.filter(x => x.id !== btn.dataset.id);
+      saveState(); renderPlanTab();
+    } else if (a === "warp-plan") {
+      if (btn.dataset.subj) curSubj = btn.dataset.subj;
+      switchTab(btn.dataset.tab);
+    } else if (a === "warp-subj") {
+      curSubj = btn.dataset.subj;
+      switchTab("practice");
+      startDrill();
+    } else if (a === "insert-chip") {
+      const ta = document.getElementById("planExtraNote");
+      ta.value = (ta.value ? ta.value + " " : "") + `「${btn.dataset.val}」`;
+      state.plan.extraNote = ta.value;
+      saveState();
+    } else if (a === "manage-chips") {
+      openModal("教材チップ編集（カンマ区切り）", `<input type="text" id="chipsEditIn" value="${esc(state.plan.chips.join(","))}">`, [
+        { text: "キャンセル" },
+        { text: "保存", cls: "btn-waseda", onClick: () => {
+          state.plan.chips = document.getElementById("chipsEditIn").value.split(",").map(s => s.trim()).filter(Boolean);
+          saveState(); renderPlanTab();
+        }}
+      ]);
+    } else if (a === "copy-gemini-report") {
+      copyGeminiReport();
+    }
+    // Practice actions
+    else if (a === "select-subj") {
+      curSubj = btn.dataset.subj;
+      renderPracticeSetup();
+    } else if (a === "eng-sub") {
+      const sub = btn.dataset.sub;
+      document.getElementById("engSubBtn-drill").classList.toggle("active", sub === "drill");
+      document.getElementById("engSubBtn-tools").classList.toggle("active", sub === "tools");
+      document.getElementById("drillConfigCard").classList.toggle("hidden", sub !== "drill");
+      document.getElementById("engToolsPanel").classList.toggle("hidden", sub !== "tools");
+      if (sub === "tools") updateLapUI();
+    } else if (a === "set-qstyle") {
+      curQStyle = btn.dataset.style;
+      document.querySelectorAll("#quizStyleSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.style === curQStyle));
+    } else if (a === "select-mode") {
+      curMode = btn.dataset.mode;
+      document.querySelectorAll("#modeSelectorWrap .mode-card").forEach(c => c.classList.toggle("selected", c.dataset.mode === curMode));
+    } else if (a === "set-count") {
+      curSetCount = Number(btn.dataset.count);
+      document.querySelectorAll("#setCountSeg .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.count) === curSetCount));
+    } else if (a === "start-drill") {
+      startDrill();
+    } else if (a === "quit-drill" || a === "back-drill-setup") {
+      clearDrillTimers();
+      document.getElementById("prac-active").classList.add("hidden");
+      document.getElementById("prac-result").classList.add("hidden");
+      document.getElementById("prac-setup").classList.remove("hidden");
+      renderPracticeSetup();
+    } else if (a === "rev-math") {
+      const step = btn.dataset.step;
+      if (step === "trigger") { document.getElementById("boxMathTrig").classList.remove("hidden"); btn.classList.add("hidden"); }
+      if (step === "answer") { document.getElementById("boxMathAns").classList.remove("hidden"); btn.classList.add("hidden"); document.getElementById("mathMineWrap").classList.remove("hidden"); }
+      if (step === "exp") { document.getElementById("boxMathExp").classList.remove("hidden"); btn.classList.add("hidden"); document.getElementById("mathMineWrap").classList.remove("hidden"); }
+    } else if (a === "save-mine") {
+      const txt = document.getElementById("mathMineInput").value.trim();
+      if (!txt) return;
+      const item = drill.queue[drill.idx];
+      const t = state.math.find(x => x.id === item.id);
+      if (t) { t.mine = txt; item.mine = txt; saveState(); document.getElementById("mathMineExist").classList.remove("hidden"); document.getElementById("mathMineExist").textContent = "💣 過去の地雷メモ: " + txt; document.getElementById("mathMineInput").value = ""; showToast("地雷メモを保存しました！"); }
+    } else if (a === "flash-reveal") {
+      document.getElementById("btnFlashReveal").classList.add("hidden");
+      document.getElementById("flashAnswerBox").classList.remove("hidden");
+      document.getElementById("flashRateGrid").classList.remove("hidden");
+    } else if (a === "rate-item") {
+      const item = drill.queue[drill.idx];
+      const subj = curSubj === "boss" ? item._subj : curSubj;
+      applyRating(item, subj, btn.dataset.rate);
+      nextDrillItem();
+    } else if (a === "choice-ans") {
+      if (drill.locked) return;
+      const ok = btn.dataset.correct === "1";
+      btn.classList.add(ok ? "correct" : "wrong");
+      finishQuizAuto(ok, ok ? "ok" : "ng", ok ? "✅ 正解！（◎として記録）" : "❌ 不正解（×として記録）");
+    } else if (a === "sign-ans") {
+      if (drill.locked) return;
+      const item = drill.queue[drill.idx];
+      const ok = btn.dataset.sign === item.sign;
+      if (ok) { drill.combo++; if (drill.combo > state.signHighScore) state.signHighScore = drill.combo; }
+      else drill.combo = 0;
+      document.getElementById("actComboBadge").textContent = `🔥 ${drill.combo}コンボ (最高${state.signHighScore})`;
+      finishQuizAuto(ok, ok ? "ok" : "ng", ok ? `✅ 正解！(${item.sign}) 🔥${drill.combo}コンボ！` : `❌ 不正解（正解は ${item.sign}）`);
+    } else if (a === "quiz-next") {
+      nextDrillItem();
+    }
+    // English subtools
+    else if (a === "lap-toggle") {
+      if (lapState.running) { lapState.running = false; clearInterval(lapState.timer); }
+      else { lapState.running = true; lapState.timer = setInterval(() => { lapState.sec++; updateLapUI(); }, 1000); }
+      updateLapUI();
+    } else if (a === "lap-record") {
+      const mode = Number(document.getElementById("lapModeSel").value);
+      const tgt = (LAP_TARGETS[mode] || LAP_TARGETS[75])[Math.min(lapState.idx, 4)];
+      const over = Math.round((lapState.sec / 60 - tgt) * 10) / 10;
+      lapState.logs.push({ num: lapState.idx + 1, tgt, actual: `${Math.floor(lapState.sec / 60)}分${lapState.sec % 60}秒`, over });
+      lapState.idx++; lapState.sec = 0;
+      updateLapUI();
+    } else if (a === "lap-reset") {
+      lapState.running = false; clearInterval(lapState.timer); lapState.sec = 0; lapState.idx = 0; lapState.logs = []; updateLapUI();
+    } else if (a === "calc-wpm") {
+      const w = parseFloat(document.getElementById("wpmWords").value), m = parseFloat(document.getElementById("wpmMins").value);
+      if (!w || !m || m <= 0) { showToast("語数と時間を入力してください"); return; }
+      const wpm = Math.round(w / m);
+      const judge = wpm >= 150 ? "🎉 早大商2026年（1000語×4題）に余裕で間に合う超高速ペース！"
+        : wpm >= 120 ? "🔥 本番合格ペース（120〜149 WPM）！この速さを維持しよう"
+        : "💪 目標130 WPMまであと少し！2題連続音読で処理速度を上げよう";
+      document.getElementById("wpmResultBox").innerHTML = `<div class="pin-card"><strong>計測結果：${wpm} WPM</strong><br>${judge}</div>`;
+    } else if (a === "add-reading") {
+      const td = todayStr();
+      if (state.reading.lastDate !== td) {
+        const yest = addDaysStr(-1);
+        state.reading.streak = state.reading.lastDate === yest ? state.reading.streak + 1 : 1;
+        state.reading.lastDate = td;
+      }
+      state.reading.today++; state.reading.total++;
+      saveState(); renderPracticeSetup(); showToast("🗣️ 2題連続音読を記録しました！");
+    }
+    // Past Exam actions
+    else if (a === "past-sub") {
+      const sub = btn.dataset.sub;
+      ["sho", "graph", "other"].forEach(k => {
+        document.getElementById("pTab-" + k).classList.toggle("active", k === sub);
+        document.getElementById("pastPanel-" + k).classList.toggle("hidden", k !== sub);
+      });
+      if (sub === "graph") { renderAllGraphs(); renderWhatIf(); }
+    } else if (a === "set-inmode") {
+      pastInMode = btn.dataset.mode;
+      document.getElementById("inM-frac").classList.toggle("active", pastInMode === "frac");
+      document.getElementById("inM-pct").classList.toggle("active", pastInMode === "pct");
+      ["eng", "jpn", "math"].forEach(k => {
+        document.getElementById(k + "FracW").classList.toggle("hidden", pastInMode !== "frac");
+        document.getElementById(k + "PctW").classList.toggle("hidden", pastInMode !== "pct");
+      });
+      recalcShoLive();
+    } else if (a === "save-sho") {
+      const yr = Number(document.getElementById("shoYearSel").value);
+      const sys = Number(document.getElementById("shoSysSel").value);
+      const eng = readShoSubj("eng", sys === 180 ? 60 : 80), jpn = readShoSubj("jpn", 60), math = readShoSubj("math", 60);
+      if (eng.raw === null && jpn.raw === null && math.raw === null) { showToast("少なくとも1科目入力してください"); return; }
+      const ext = parseFloat(document.getElementById("engExtraPct").value);
+      const rec = {
+        id: document.getElementById("shoEditId").value || ("sho_" + Date.now()),
+        year: yr, maxTotal: sys, date: todayStr(),
+        engPct: eng.pct, jpnPct: jpn.pct, mathPct: math.pct,
+        engTime: document.getElementById("engTimeSel").value, engExtraPct: isNaN(ext) ? null : ext,
+        jpnBreak: document.getElementById("jpnBreakMemo").value.trim(),
+        failMemo: document.getElementById("shoMemo").value.trim(),
+        nextRule: document.getElementById("shoRule").value.trim()
+      };
+      const idx = state.shoRecords.findIndex(x => x.year === yr);
+      if (idx >= 0) state.shoRecords[idx] = rec; else state.shoRecords.unshift(rec);
+      document.getElementById("shoEditId").value = "";
+      document.getElementById("shoCancelBtn").classList.add("hidden");
+      document.getElementById("shoSaveBtn").textContent = "💾 保存する";
+      saveState(); renderPastTab(); showToast(`${yr}年度の過去問結果を保存しました！`);
+    } else if (a === "cancel-sho") {
+      document.getElementById("shoEditId").value = "";
+      document.getElementById("shoCancelBtn").classList.add("hidden");
+      document.getElementById("shoSaveBtn").textContent = "💾 保存する";
+      ["engNum", "engDen", "engPct", "engExtraPct", "jpnNum", "jpnDen", "jpnPct", "jpnBreakMemo", "mathNum", "mathDen", "mathPct", "shoMemo", "shoRule"].forEach(id => document.getElementById(id).value = "");
+      recalcShoLive();
+    } else if (a === "load-year") {
+      const yr = Number(btn.dataset.year);
+      document.getElementById("shoYearSel").value = String(yr);
+      onShoYearChange();
+      const rec = state.shoRecords.find(r => r.year === yr);
+      if (rec) {
+        pastInMode = "pct";
+        document.getElementById("inM-frac").classList.remove("active");
+        document.getElementById("inM-pct").classList.add("active");
+        ["eng", "jpn", "math"].forEach(k => { document.getElementById(k + "FracW").classList.add("hidden"); document.getElementById(k + "PctW").classList.remove("hidden"); });
+        document.getElementById("engPct").value = rec.engPct !== null ? rec.engPct.toFixed(1) : "";
+        document.getElementById("jpnPct").value = rec.jpnPct !== null ? rec.jpnPct.toFixed(1) : "";
+        document.getElementById("mathPct").value = rec.mathPct !== null ? rec.mathPct.toFixed(1) : "";
+        document.getElementById("engExtraPct").value = rec.engExtraPct !== null ? rec.engExtraPct : "";
+        document.getElementById("jpnBreakMemo").value = rec.jpnBreak || "";
+        document.getElementById("shoMemo").value = rec.failMemo || "";
+        document.getElementById("shoRule").value = rec.nextRule || "";
+        document.getElementById("shoEditId").value = rec.id;
+        document.getElementById("shoSaveBtn").textContent = "💾 追記・更新する";
+        document.getElementById("shoCancelBtn").classList.remove("hidden");
+        recalcShoLive();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (a === "trend-sort") {
+      trendSortMode = btn.dataset.sort;
+      document.getElementById("trendSort-year").classList.toggle("btn-waseda", trendSortMode === "year");
+      document.getElementById("trendSort-date").classList.toggle("btn-waseda", trendSortMode === "date");
+      renderAllGraphs();
+    } else if (a === "save-other") {
+      const yr = document.getElementById("othYear").value.trim(), pct = parseFloat(document.getElementById("othPct").value);
+      if (!yr || isNaN(pct)) { showToast("年度と正答率を入力してください"); return; }
+      state.otherRecords.unshift({ id: "o_" + Date.now(), fac: document.getElementById("othFac").value, year: yr, subj: document.getElementById("othSubj").value, pct, rule: document.getElementById("othRule").value.trim(), date: todayStr() });
+      document.getElementById("othYear").value = ""; document.getElementById("othPct").value = ""; document.getElementById("othRule").value = "";
+      saveState(); renderPastPins(); renderOtherTab(); showToast("保存しました！");
+    } else if (a === "del-other") {
+      state.otherRecords = state.otherRecords.filter(x => x.id !== btn.dataset.id);
+      saveState(); renderPastPins(); renderOtherTab();
+    }
+    // Manage actions
+    else if (a === "man-sub") {
+      const sub = btn.dataset.sub;
+      ["kanpe", "add", "cfg"].forEach(k => {
+        document.getElementById("mTab-" + k).classList.toggle("active", k === sub);
+        document.getElementById("manPanel-" + k).classList.toggle("hidden", k !== sub);
+      });
+    } else if (a === "add-kanpe") {
+      const v = document.getElementById("manualKanpeIn").value.trim();
+      if (!v) return;
+      state.manualKanpe.unshift(v);
+      document.getElementById("manualKanpeIn").value = "";
+      saveState(); renderKanpe(); showToast("お守り鉄則を追加しました！");
+    } else if (a === "del-kanpe") {
+      state.manualKanpe.splice(Number(btn.dataset.idx), 1);
+      saveState(); renderKanpe();
+    } else if (a === "copy-gemini-prompt") {
+      const s = document.getElementById("addSubjSel").value;
+      const p = s === "math"
+        ? `以下のJSON配列形式で早大商レベルの数学問題を出してください（数式は$...$、バックスラッシュ二重\\\\）：\n[{"diff":"B","unit":"確率","q":"問題文","trigger":"発想のトリガー","answer":"解答","exp":"解説"}]`
+        : `以下のJSON配列形式で${s === "eng" ? "早大商難単語" : s === "kobun" ? "古文識別・敬語" : "漢文句法"}を出してください：\n[{"word":"見出し語","pos":"品詞/分類","mean":"訳/意味","para":"言い換え/補足","sign":"+"}]`;
+      copyText(p, "📋 Gemini専用プロンプトをコピーしました！");
+    } else if (a === "clear-bulk") {
+      document.getElementById("bulkPasteArea").value = "";
+    } else if (a === "import-bulk") {
+      const raw = document.getElementById("bulkPasteArea").value.trim();
+      const s = document.getElementById("addSubjSel").value;
+      try {
+        const m = raw.match(/\[[\s\S]*\]/);
+        const arr = JSON.parse(m ? m[0] : raw);
+        if (!Array.isArray(arr)) throw new Error();
+        arr.forEach((it, i) => {
+          if (s === "math" && it.q) {
+            state.math.unshift({ id: "um_" + Date.now() + "_" + i, diff: it.diff === "A" ? "A" : "B", unit: it.unit || "その他", q: it.q, trigger: it.trigger || "", answer: it.answer || "", exp: it.exp || "", img: "", status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0, mine: "" });
+          } else if (s !== "math" && it.word) {
+            state[s].unshift({ id: "u_" + Date.now() + "_" + i, diff: "B", pos: it.pos || "他", word: it.word, mean: it.mean || "", para: it.para || "", sign: it.sign || "=", status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0 });
+          }
+        });
+        document.getElementById("bulkPasteArea").value = "";
+        saveState(); showToast(`⚡ ${arr.length}件を一括登録しました！`);
+      } catch (err) { showToast("JSON配列形式を読み取れませんでした"); }
+    } else if (a === "add-single-math") {
+      const q = document.getElementById("sMathQ").value.trim();
+      if (!q) { showToast("問題文を入力してください"); return; }
+      state.math.unshift({
+        id: "sm_" + Date.now(), diff: document.getElementById("sMathDiff").value, unit: document.getElementById("sMathUnit").value,
+        q, trigger: document.getElementById("sMathTrig").value.trim(), answer: document.getElementById("sMathAns").value.trim(), exp: document.getElementById("sMathExp").value.trim(),
+        img: pendingMathImg, status: "unseen", okStreak: 0, hall: false, nextDue: 0, attempts: 0, ngCount: 0, mine: ""
+      });
+      ["sMathQ", "sMathTrig", "sMathAns", "sMathExp", "sMathImgFile"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("sMathImgPrev").classList.add("hidden"); pendingMathImg = "";
+      saveState(); showToast("数学問題を登録しました！");
+    } else if (a === "save-gas-cfg") {
+      state.gas.url = document.getElementById("cfgGasUrl").value.trim();
+      state.gas.token = document.getElementById("cfgGasToken").value.trim();
+      saveState(); syncGAS();
+    } else if (a === "edit-master") {
+      const yr = Number(btn.dataset.year);
+      const d = state.official.find(x => x.year === yr);
+      if (!d) return;
+      openModal(`${yr}年度 公式データ編集`, `
+        <div class="grid-2 form-group">
+          <div><label class="form-label">満点(180/200)</label><input type="number" id="emMax" value="${d.maxTotal}"></div>
+          <div><label class="form-label">合格最低点</label><input type="number" step="0.01" id="emMin" value="${d.minScore}"></div>
+        </div>
+        <div class="grid-3 form-group">
+          <div><label class="form-label">英平均(80)</label><input type="number" step="0.01" id="emE" value="${d.engAvg80}"></div>
+          <div><label class="form-label">国平均</label><input type="number" step="0.01" id="emJ" value="${d.jpnAvg}"></div>
+          <div><label class="form-label">数平均</label><input type="number" step="0.01" id="emM" value="${d.mathAvg}"></div>
+        </div>
+      `, [
+        { text: "キャンセル" },
+        { text: "保存", cls: "btn-waseda", onClick: () => {
+          d.maxTotal = Number(document.getElementById("emMax").value) === 200 ? 200 : 180;
+          d.minScore = parseFloat(document.getElementById("emMin").value) || d.minScore;
+          d.engAvg80 = parseFloat(document.getElementById("emE").value) || d.engAvg80;
+          d.jpnAvg = parseFloat(document.getElementById("emJ").value) || d.jpnAvg;
+          d.mathAvg = parseFloat(document.getElementById("emM").value) || d.mathAvg;
+          saveState(); renderMasterTable(); showToast("更新しました");
+        }}
+      ]);
+    } else if (a === "unhall") {
+      const it = state[btn.dataset.subj].find(x => x.id === btn.dataset.id);
+      if (it) { it.hall = false; it.okStreak = 0; it.nextDue = 0; saveState(); renderLibList(); showToast("通常出題へ復帰しました"); }
+    } else if (a === "del-lib") {
+      state[btn.dataset.subj] = state[btn.dataset.subj].filter(x => x.id !== btn.dataset.id);
+      saveState(); renderLibList(); showToast("削除しました");
+    } else if (a === "export-json") {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const aEl = document.createElement("a");
+      aEl.href = url; aEl.download = `waseda_shogaku_backup_${todayStr()}.json`; aEl.click();
+      URL.revokeObjectURL(url); showToast("JSONバックアップを書き出しました！");
+    } else if (a === "copy-json") {
+      copyText(JSON.stringify(state), "📋 全データJSONをクリップボードにコピーしました！");
+    } else if (a === "trigger-import") {
+      document.getElementById("importJsonFile").click();
+    } else if (a === "paste-import") {
+      openModal("📥 JSONテキストから復元", `<textarea id="pasteJsonIn" style="min-height:140px;" placeholder="コピーしたJSONを貼り付けてください"></textarea>`, [
+        { text: "キャンセル" },
+        { text: "復元する", cls: "btn-waseda", onClick: () => {
+          try {
+            const parsed = JSON.parse(document.getElementById("pasteJsonIn").value.trim());
+            if (!parsed.math || !parsed.eng) throw new Error();
+            state = Object.assign(state, parsed);
+            saveState(); renderPlanTab(); renderManageTab(); showToast("全データを復元しました！");
+          } catch (err) { showToast("無効なJSONテキストです"); }
+        }}
+      ]);
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "planExtraNote") { state.plan.extraNote = e.target.value; saveState(); }
+    if (e.target.matches("[data-live='sho']")) recalcShoLive();
+    if (e.target.matches("[data-wi='1']")) renderWhatIf();
+    if (e.target.id === "libSearchIn") renderLibList();
+  });
+
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "minimalModeToggle") { state.plan.minimalMode = e.target.checked; saveState(); renderPlanTab(); }
+    if (e.target.id === "shoYearSel") onShoYearChange();
+    if (e.target.id === "shoSysSel") recalcShoLive();
+    if (e.target.id === "lapModeSel") updateLapUI();
+    if (e.target.id === "libSubjSel") renderLibList();
+    if (["cfgTgtEng", "cfgTgtJpn", "cfgTgtMath"].includes(e.target.id)) {
+      state.targets.eng = Number(document.getElementById("cfgTgtEng").value) || 65;
+      state.targets.jpn = Number(document.getElementById("cfgTgtJpn").value) || 75;
+      state.targets.math = Number(document.getElementById("cfgTgtMath").value) || 40;
+      saveState(); showToast("目標正答率を更新しました");
+    }
+    if (e.target.id === "sMathImgFile" && e.target.files[0]) {
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas"), sc = Math.min(1, 680 / img.width);
+          c.width = img.width * sc; c.height = img.height * sc;
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          pendingMathImg = c.toDataURL("image/jpeg", 0.75);
+          const p = document.getElementById("sMathImgPrev"); p.src = pendingMathImg; p.classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(e.target.files[0]);
+    }
+    if (e.target.id === "importJsonFile" && e.target.files[0]) {
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.math || !parsed.eng) throw new Error();
+          state = Object.assign(state, parsed);
+          saveState(); renderPlanTab(); renderManageTab(); showToast("全データを復元しました！");
+        } catch (err) { showToast("無効なJSONファイルです"); }
+      };
+      r.readAsText(e.target.files[0]);
+      e.target.value = "";
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    try {
+      loadState();
+      renderPlanTab();
+      if (state.gas && state.gas.url) syncGAS(true);
+    } catch (e) {
+      console.error("Init error:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
